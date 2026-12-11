@@ -26,23 +26,23 @@
 
         /* Mobile par défaut */
         :root {
-            --card-w: 150px;
-            --card-h: 225px;
+            --card-h: min(225px, 34vh);
+            --card-w: calc(var(--card-h) * 0.667);
             --card-d: 8px;
         }
 
         @media (min-width: 768px) {
             :root {
-                --card-w: 210px;
-                --card-h: 310px;
+                --card-h: min(310px, 38vh);
+                --card-w: calc(var(--card-h) * 0.677);
                 --card-d: 10px;
             }
         }
 
         @media (min-width: 1024px) {
             :root {
-                --card-w: 240px;
-                --card-h: 350px;
+                --card-h: min(350px, 40vh);
+                --card-w: calc(var(--card-h) * 0.686);
                 --card-d: 12px;
             }
         }
@@ -138,7 +138,7 @@
             .site-header { flex-wrap: nowrap; }
         }
         @media (min-width: 768px) {
-            .site-header { padding: 1.5rem 2rem; }
+            .site-header { padding: 1rem 2rem; }
             .brand { gap: 0.75rem; }
             .brand img { height: 2.25rem; }
             .brand span { font-size: 0.875rem; }
@@ -152,8 +152,8 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: space-between;
-            padding: 1rem 0;
+            justify-content: space-evenly;
+            padding: 0.25rem 0 0;
         }
 
         /* ---------- Titre en image (titre1.png) : droit, grand, centré ---------- */
@@ -161,16 +161,36 @@
             width: 100%;
             display: flex;
             justify-content: center;
-            margin: 0.5rem 0 1rem;
+            margin: 0;
             padding: 0 1rem;
         }
         .hero-title img {
-            width: min(88vw, 640px);
+            width: auto;
             height: auto;
+            max-width: min(80vw, 560px);
+            max-height: 17vh;
+            object-fit: contain;
             transform: none;          /* image bien droite, sans rotation */
         }
-        @media (min-width: 768px) {
-            .hero-title { margin: 1rem 0 1.5rem; }
+
+        .hero { width: 100%; }
+
+        /* ---------- Zone de texte sous le titre ---------- */
+        .hero-text {
+            max-width: 520px;
+            margin: 0.5rem auto 0;
+            padding: 0 1.25rem;
+            text-align: center;
+            font-size: clamp(0.8rem, 1.7vh, 0.95rem);
+            line-height: 1.5;
+            color: #3f3f46;
+        }
+        .js .hero-text {
+            opacity: 0;
+        }
+        .js.title-ready .hero-text {
+            opacity: 1;
+            transition: opacity 0.6s ease-out 0.15s;
         }
         /* Le titre apparaît en douceur dès que l'image est chargée */
         .js .hero-title {
@@ -193,15 +213,15 @@
             display: flex !important;
             align-items: flex-end !important;
             justify-content: center !important;
-            min-height: 250px;
+            min-height: calc(var(--card-h) + 20px);
             width: 100%;
             padding: 0 0.5rem;
         }
 
         @media (min-width: 768px) {
-            .stage-3d { margin: 1rem 0; }
+            .stage-3d { margin: 0.25rem 0; }
             .shelf-3d {
-                min-height: 360px;
+                min-height: calc(var(--card-h) + 30px);
                 padding: 0 1.5rem;
             }
         }
@@ -393,7 +413,7 @@
                 scrollbar-width: none;
                 gap: 6px;
                 /* place en haut pour la carte soulevée, en bas pour l'ombre */
-                padding: 50px calc(50vw - var(--card-w) / 2) 36px !important;
+                padding: 36px calc(50vw - var(--card-w) / 2) 30px !important;
                 min-height: 0;
                 overscroll-behavior-x: contain;
             }
@@ -430,7 +450,7 @@
             flex-wrap: wrap;
             justify-content: center;
             gap: 0.375rem;
-            margin: 0.5rem 0 1.25rem;
+            margin: 0.25rem 0 0.75rem;
             padding: 0.625rem 1rem;
             font-size: 10px;
             font-weight: 700;
@@ -485,7 +505,7 @@
 
         @media (prefers-reduced-motion: reduce) {
             .card-item { animation: none; }
-            .js .hero-title { opacity: 1; }
+            .js .hero-title, .js .hero-text { opacity: 1; }
             .js.title-ready .hero-title { transition: none; }
             .js .card-img { transition: none; }
         }
@@ -512,10 +532,15 @@
     <!-- Content -->
     <main class="main">
 
-        <!-- Titre en image -->
+        <!-- Titre en image + zone de texte (regroupés pour rester collés) -->
+        <div class="hero">
         <h1 class="hero-title">
             <img src="titre1.png" alt="Agathe Rougette" fetchpriority="high" decoding="async">
         </h1>
+
+        <!-- Zone de texte (modifie le texte ici) -->
+        <p class="hero-text">Étudiante en direction artistique à la Paris School of Luxury, je crée des images, des mises en page et des univers de marque colorés.</p>
+        </div>
 
         <!-- Stage 3D -->
         <div class="stage-3d">
