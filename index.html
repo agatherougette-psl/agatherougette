@@ -118,7 +118,7 @@
             padding: 0.5rem 0.75rem;
             border-radius: 9999px;
             background: #000;
-            color: #ECF244;
+            color: #f27ab4;
             font-size: 9px;
             font-weight: 700;
             letter-spacing: 0.05em;
@@ -164,7 +164,7 @@
         
         /* ---------- Titre en papier découpé : contours blancs uniquement, rien à l'intérieur ---------- */
         .cut-title {
-            --fs: min(11vw, 7vh, 68px);
+            --fs: min(10.5vw, 6.6vh, 64px);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -182,8 +182,8 @@
             padding: 0.13em 0.28em 0.1em;
             white-space: nowrap;
         }
-        .cut-title .strip-1 { transform: translateX(-7%); }
-        .cut-title .strip-2 { transform: translateX(5%); }
+        .cut-title .strip-1 { transform: translateX(-12%); padding: 0.3em 0.55em 0.26em; }
+        .cut-title .strip-2 { transform: translateX(9%); padding: 0.17em 0.5em 0.13em; margin-top: -0.02em; }
         /* lettres : contour blanc, intérieur vide */
         .cut-title .word {
             position: relative;
@@ -199,8 +199,9 @@
             overflow: visible;
             fill: none;
             stroke: #fff;
-            stroke-width: 2px;
-            stroke-linejoin: miter;
+            stroke-width: 1.6px;
+            stroke-linejoin: round;
+            stroke-linecap: round;
         }
         .cut-title .outline polygon { vector-effect: non-scaling-stroke; }
 
@@ -497,7 +498,7 @@
             padding: 0.25rem 0.75rem;
             border-radius: 9999px;
             background: #000;
-            color: #ECF244;
+            color: #f27ab4;
         }
         .filter-link {
             display: inline-block;
@@ -568,11 +569,11 @@
         <h1 class="hero-title">
             <span class="cut-title" aria-label="Agathe Rougette">
                 <span class="strip strip-1" aria-hidden="true">
-                    <svg class="outline" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="0,6 100,0 99,96 1,100"/></svg>
+                    <svg class="outline" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="-0.1,14.3 14.8,11.8 28.6,10.5 42.5,8.1 57.3,7.5 70.9,3.0 85.2,3.6 100.5,-2.0 100.5,15.8 99.2,28.9 97.5,41.3 97.8,55.7 96.5,70.6 95.5,85.6 95.9,101.5 82.9,98.7 69.7,96.8 56.5,92.8 44.0,94.6 30.7,91.1 16.9,86.6 3.5,84.1 4.0,75.4 3.6,65.1 3.3,56.3 0.6,43.9 2.0,34.5 1.6,24.0"/><polygon points="1.0,16.0 14.8,9.8 28.7,9.6 42.9,6.1 56.8,5.7 71.1,3.8 85.1,-0.2 100.5,-0.3 99.5,15.0 98.5,27.2 98.9,43.1 98.1,57.5 98.2,71.0 97.1,85.3 96.2,100.7 82.6,95.8 69.7,97.1 56.7,93.7 43.6,90.3 29.9,89.1 17.5,86.4 3.1,84.2 2.4,75.0 3.0,66.5 1.9,54.7 1.2,44.2 1.8,34.7 0.0,23.0"/></svg>
                     <span class="word">Agathe</span>
                 </span>
                 <span class="strip strip-2" aria-hidden="true">
-                    <svg class="outline" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="0,5 46,5 46,0 100,2 100,96 98,100 0,100"/></svg>
+                    <svg class="outline" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="3.4,-1.8 17.0,3.8 31.1,4.1 44.7,5.3 58.5,6.0 72.5,10.5 85.9,11.4 100.6,13.8 100.7,27.8 100.2,37.3 98.2,50.2 98.6,63.8 99.3,75.6 98.6,87.9 96.9,100.1 83.7,97.9 69.4,97.4 56.5,92.6 42.1,90.7 27.8,89.7 14.4,90.9 1.0,86.8 0.9,76.1 0.9,64.2 1.6,49.6 2.2,37.7 1.5,25.5 1.6,12.4"/><polygon points="4.1,-2.0 17.1,1.9 31.2,3.5 45.1,4.2 59.0,7.5 71.9,9.2 86.3,9.6 99.7,11.8 98.8,25.2 98.8,37.8 99.8,50.6 99.6,64.4 99.4,76.9 98.5,88.3 98.9,100.2 83.6,98.4 70.0,94.9 55.5,93.2 42.2,94.8 28.2,91.0 13.4,87.1 0.4,88.1 0.3,74.4 0.0,61.8 0.5,50.6 1.3,37.9 2.0,25.3 3.1,13.5"/></svg>
                     <span class="word">Rougette</span>
                 </span>
             </span>
