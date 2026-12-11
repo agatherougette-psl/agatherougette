@@ -8,7 +8,7 @@
     <script>document.documentElement.classList.add('js');</script>
 
     <!-- L'image du titre est chargée en priorité -->
-    <link rel="preload" href="titre.png" as="image" type="image/png">
+    <link rel="preload" href="titre1.png" as="image" type="image/png">
 
     <!-- OPTIMISATION : l'image poster de la vidéo est chargée en priorité,
          elle s'affiche instantanément avant que la vidéo démarre -->
@@ -79,7 +79,7 @@
             align-items: center;
             justify-content: space-between;
             row-gap: 0.75rem;
-            background-color: #ee91bd;
+            background-color: #ffffff;
         }
         .brand {
             display: flex;
@@ -109,10 +109,11 @@
             text-transform: uppercase;
         }
         .nav-link {
+            color: #ee91bd;
             transition: color 0.2s ease-in-out;
         }
         .nav-link:hover {
-            color: #FA378F;
+            color: #CC1F6D;
         }
         .cta {
             display: inline-block;
@@ -155,7 +156,7 @@
             padding: 1rem 0;
         }
 
-        /* ---------- Titre en image (titre.png) : droit, grand, centré ---------- */
+        /* ---------- Titre en image (titre1.png) : droit, grand, centré ---------- */
         .hero-title {
             width: 100%;
             display: flex;
@@ -513,7 +514,7 @@
 
         <!-- Titre en image -->
         <h1 class="hero-title">
-            <img src="titre.png" alt="Agathe Rougette" fetchpriority="high" decoding="async">
+            <img src="titre1.png" alt="Agathe Rougette" fetchpriority="high" decoding="async">
         </h1>
 
         <!-- Stage 3D -->
@@ -655,7 +656,7 @@
                 }
             });
 
-            /* Le titre (titre.png) apparaît en fondu dès que l'image est chargée */
+            /* Le titre (titre1.png) apparaît en fondu dès que l'image est chargée */
             function showTitle() { root.classList.add('title-ready'); }
             const titleImg = document.querySelector('.hero-title img');
             if (!titleImg || (titleImg.complete && titleImg.naturalWidth)) {
