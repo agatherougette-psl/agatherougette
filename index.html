@@ -7,8 +7,8 @@
 
     <script>document.documentElement.classList.add('js');</script>
 
-    <!-- La police est chargée en priorité (le titre en dépend) -->
-    <link rel="preload" href="Achilleus%20Script.otf" as="font" type="font/otf" crossorigin>
+    <!-- L'image du titre est chargée en priorité -->
+    <link rel="preload" href="titre.png" as="image" type="image/png">
 
     <!-- OPTIMISATION : l'image poster de la vidéo est chargée en priorité,
          elle s'affiche instantanément avant que la vidéo démarre -->
@@ -17,14 +17,6 @@
     <!-- Plus de Tailwind CDN sur cette page : tout le style est ci-dessous,
          donc la page s'affiche immédiatement, sans attendre de script externe. -->
     <style>
-        @font-face {
-            font-family: 'AchilleusScript';
-            src: url('Achilleus Script.otf') format('opentype');
-            font-weight: normal;
-            font-style: normal;
-            font-display: block;
-        }
-
         /* ---------- Base (remplace le reset de Tailwind) ---------- */
         *, *::before, *::after { box-sizing: border-box; }
         h1, h4, p { margin: 0; }
@@ -58,13 +50,13 @@
         html {
             -webkit-text-size-adjust: 100%;
             line-height: 1.5;
-            background-color: #ECF244;
+            background-color: #ffffff;
         }
 
         body {
             margin: 0;
             padding: 0;
-            background-color: #ECF244;
+            background-color: #ffffff;
             color: #09090b;
             font-family: sans-serif;
             min-height: 100vh;
@@ -87,6 +79,7 @@
             align-items: center;
             justify-content: space-between;
             row-gap: 0.75rem;
+            background-color: #ffffff;
         }
         .brand {
             display: flex;
@@ -162,24 +155,27 @@
             padding: 1rem 0;
         }
 
+        /* ---------- Titre en image (titre.png) : droit, grand, centré ---------- */
         .hero-title {
-            font-family: 'AchilleusScript', cursive, sans-serif;
-            font-size: clamp(2.8rem, 12vw, 7.5rem);
-            /* Hauteur de ligne généreuse + marge basse : les queues des lettres (g, t, y...)
-               de la police script ne sont plus coupées */
-            line-height: 1.3;
-            color: #09090b;
-            text-align: center;
-            margin: 0.5rem 0 calc(0.5rem - 0.3em);
-            padding: 0.1em 0.75rem 0.25em;
-            overflow: visible;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin: 0.5rem 0 1rem;
+            padding: 0 1rem;
         }
-        /* Le titre apparaît en douceur dès que la police est là (pas de saut de police).
-           Fondu seulement, sans déplacement : ça évite que le navigateur recadre le texte. */
+        .hero-title img {
+            width: min(88vw, 640px);
+            height: auto;
+            transform: none;          /* image bien droite, sans rotation */
+        }
+        @media (min-width: 768px) {
+            .hero-title { margin: 1rem 0 1.5rem; }
+        }
+        /* Le titre apparaît en douceur dès que l'image est chargée */
         .js .hero-title {
             opacity: 0;
         }
-        .js.fonts-ready .hero-title {
+        .js.title-ready .hero-title {
             opacity: 1;
             transition: opacity 0.6s ease-out;
         }
@@ -440,7 +436,7 @@
             text-transform: uppercase;
             border: 1px solid rgba(0, 0, 0, 0.15);
             border-radius: 1rem;
-            background: rgba(0, 0, 0, 0.05);
+            background: rgba(0, 0, 0, 0.04);
             -webkit-backdrop-filter: blur(12px);
             backdrop-filter: blur(12px);
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
@@ -489,7 +485,7 @@
         @media (prefers-reduced-motion: reduce) {
             .card-item { animation: none; }
             .js .hero-title { opacity: 1; }
-            .js.fonts-ready .hero-title { transition: none; }
+            .js.title-ready .hero-title { transition: none; }
             .js .card-img { transition: none; }
         }
     </style>
@@ -515,7 +511,10 @@
     <!-- Content -->
     <main class="main">
 
-        <h1 class="hero-title">Agathe Rougette</h1>
+        <!-- Titre en image -->
+        <h1 class="hero-title">
+            <img src="titre.png" alt="Agathe Rougette" fetchpriority="high" decoding="async">
+        </h1>
 
         <!-- Stage 3D -->
         <div class="stage-3d">
@@ -656,13 +655,15 @@
                 }
             });
 
-            /* Le titre attend la police pour apparaître (plus de changement de police visible) */
-            function showTitle() { root.classList.add('fonts-ready'); }
-            if (document.fonts && document.fonts.load) {
-                document.fonts.load('1em AchilleusScript').then(showTitle, showTitle);
-                setTimeout(showTitle, 1500);               // sécurité
-            } else {
+            /* Le titre (titre.png) apparaît en fondu dès que l'image est chargée */
+            function showTitle() { root.classList.add('title-ready'); }
+            const titleImg = document.querySelector('.hero-title img');
+            if (!titleImg || (titleImg.complete && titleImg.naturalWidth)) {
                 showTitle();
+            } else {
+                titleImg.addEventListener('load', showTitle, { once: true });
+                titleImg.addEventListener('error', showTitle, { once: true });
+                setTimeout(showTitle, 1500);               // sécurité
             }
 
             /* On précharge les pages projets en arrière-plan, mais seulement quand la vidéo
