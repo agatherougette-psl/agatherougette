@@ -30,15 +30,15 @@
 
         @media (min-width: 768px) {
             :root {
-                --card-h: min(310px, 35vh);
+                --card-h: min(280px, 28vh);
                 --card-w: calc(var(--card-h) * 0.677);
                 --card-d: 10px;
             }
         }
 
-        @media (min-width: 1024px) {
+        @media (min-width: 1100px) {
             :root {
-                --card-h: min(350px, 37vh);
+                --card-h: min(420px, 47vh);
                 --card-w: calc(var(--card-h) * 0.686);
                 --card-d: 12px;
             }
@@ -76,7 +76,7 @@
             align-items: center;
             justify-content: space-between;
             row-gap: 0.75rem;
-            background-color: #f27ab4;
+            background-color: transparent;
         }
         .brand {
             display: flex;
@@ -90,6 +90,7 @@
             object-fit: contain;
         }
         .brand span {
+            color: #ffffff;
             font-size: 10px;
             font-weight: 700;
             letter-spacing: 0.1em;
@@ -117,7 +118,7 @@
             flex-shrink: 0;
             padding: 0.5rem 0.75rem;
             border-radius: 9999px;
-            background: #000;
+            background: #fff;
             color: #f27ab4;
             font-size: 9px;
             font-weight: 700;
@@ -128,7 +129,7 @@
             transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
         }
         .cta:hover {
-            background: #CC1F6D;
+            background: #000;
             color: #fff;
         }
         @media (min-width: 640px) {
@@ -153,86 +154,69 @@
             padding: 0.25rem 0 0;
         }
 
-        /* ---------- Titre en image (titre1.png) : droit, grand, centré ---------- */
-        .hero-title {
+        /* ---------- Mise en page : ticket à gauche, bibliothèque à droite ---------- */
+        body { position: relative; }
+        .layout {
+            flex: 1 1 auto;
             width: 100%;
-            display: flex;
-            justify-content: center;
-            margin: 0;
-            padding: 0 1rem;
-        }
-        
-        /* ---------- Titre en papier découpé : bandes blanches déchirées, texte rose, ombre discrète ---------- */
-        .cut-title {
-            --fs: min(10.5vw, 6.4vh, 62px);
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 0;
-            font-family: 'Helvetica Neue', Helvetica, 'Arial Black', Arial, sans-serif;
-            font-weight: 900;
-            font-size: var(--fs);
-            line-height: 1;
-            letter-spacing: 0;
-            text-transform: uppercase;
-            /* petite ombre discrète, comme du papier posé */
-            filter: drop-shadow(1px 3px 2.5px rgba(0, 0, 0, 0.2));
+            justify-content: center;
         }
-        .cut-title .strip {
+        .receipt {
             position: relative;
-            display: block;
-            padding: 0.13em 0.28em 0.1em;
-            white-space: nowrap;
+            z-index: 60;
+            flex: 0 0 auto;
+            margin: 0.25rem 0 0.25rem;
         }
-        .cut-title .strip-1 { transform: translateX(-12%); padding: 0.3em 0.55em 0.26em; }
-        .cut-title .strip-2 { transform: translateX(9%); padding: 0.18em 0.5em 0.14em; margin-top: -0.04em; }
-        /* texte rose, légèrement usé comme de l'encre imprimée */
-        .cut-title .word {
-            position: relative;
-            color: #f27ab4;
-            filter: url(#ink);
+        .receipt img {
+            height: auto;
+            width: auto;
+            max-height: min(34vh, 300px);
+            max-width: 90vw;
+            object-fit: contain;
         }
-        /* papier blanc, bords déchirés (la forme + le filtre #torn) */
-        .cut-title .paper {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            overflow: visible;
-            fill: #ffffff;
-            filter: url(#torn);
-        }
-
-        .hero { width: 100%; display: flex; flex-direction: column; align-items: center; }
-
-        /* ---------- Texte de présentation sous le titre ---------- */
-        .hero-text {
-            max-width: 460px;
-            margin: clamp(1.1rem, 4.2vh, 2.2rem) auto 0;
-            padding: 0 1.5rem;
-            text-align: center;
-            text-wrap: balance;
-            font-size: clamp(0.78rem, 1.75vh, 0.95rem);
-            line-height: 1.55;
-            color: #1c1c1c;
-        }
-        .js .hero-text {
-            opacity: 0;
-        }
-        .js.title-ready .hero-text {
-            opacity: 1;
-            transition: opacity 0.6s ease-out 0.15s;
-        }
-        /* Le titre apparaît en douceur dès que l'image est chargée */
-        .js .hero-title {
-            opacity: 0;
-        }
-        .js.title-ready .hero-title {
+        .js .receipt { opacity: 0; }
+        .js.title-ready .receipt {
             opacity: 1;
             transition: opacity 0.6s ease-out;
         }
 
+        @media (min-width: 768px) {
+            :root { --header-h: 4.5rem; }
+            .site-header { height: var(--header-h); padding-top: 0; padding-bottom: 0; }
+            .receipt img { max-height: min(40vh, 440px); }
+        }
+        @media (min-width: 1100px) {
+            .layout {
+                flex-direction: row;
+                align-items: center;
+                justify-content: flex-start;
+            }
+            /* le ticket « pend » depuis le haut de la page, par-dessus la bannière */
+            .receipt {
+                align-self: flex-start;
+                margin: calc(var(--header-h) * -1) 0 0 clamp(200px, 15vw, 340px);
+            }
+            .receipt img {
+                height: min(76vh, calc(100dvh - 7rem), 780px);
+                max-height: none;
+                max-width: none;
+            }
+            /* la bibliothèque prend toute la place à droite du ticket, un peu décalée vers la droite */
+            .stage-3d {
+                flex: 1 1 0;
+                min-width: 0;
+                width: auto;
+                align-self: center;
+                padding: 0 2vw 0 3vw;
+            }
+        }
+
         .stage-3d {
+            align-self: stretch;
+            max-width: 100%;
             perspective: 1400px;
             perspective-origin: 50% 45%;
             width: 100%;
@@ -296,7 +280,7 @@
             transform: translateZ(calc(var(--card-d) / 2));
             border-radius: 8px;
             overflow: hidden;
-            box-shadow: -4px 8px 16px rgba(0, 0, 0, 0.2);
+            box-shadow: -4px 8px 16px rgba(255, 255, 255, 0.45);
             background-color: #18181b; /* fond sombre le temps que l'image arrive */
         }
 
@@ -392,7 +376,7 @@
             left: 10%;
             width: 80%;
             height: 14px;
-            background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0) 75%);
+            background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.6) 0%, rgba(255, 255, 255, 0) 75%);
             filter: blur(5px);
             transform: rotateX(85deg) translateZ(-10px);
             transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
@@ -486,17 +470,18 @@
             font-size: 10px;
             font-weight: 700;
             text-transform: uppercase;
-            border: 1px solid rgba(0, 0, 0, 0.15);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.55);
             border-radius: 1rem;
-            background: rgba(0, 0, 0, 0.04);
+            background: rgba(255, 255, 255, 0.12);
             -webkit-backdrop-filter: blur(12px);
             backdrop-filter: blur(12px);
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 6px -1px rgba(255, 255, 255, 0.18), 0 2px 4px -2px rgba(255, 255, 255, 0.18);
         }
         .filter-all {
             padding: 0.25rem 0.75rem;
             border-radius: 9999px;
-            background: #000;
+            background: #fff;
             color: #f27ab4;
         }
         .filter-link {
@@ -505,7 +490,7 @@
             transition: color 0.2s ease-in-out;
         }
         .filter-link:hover {
-            color: #ffffff;
+            color: #000000;
         }
         @media (min-width: 768px) {
             .filters-bar {
@@ -534,46 +519,37 @@
             }
         }
 
-        /* ---------- Écrans peu hauts (petits téléphones, ordinateurs bas) : tout reste sur une page ---------- */
+        /* ---------- Écrans peu hauts : tout reste sur une page ---------- */
         @media (max-height: 740px) {
-            :root { --card-h: min(300px, 27vh); }
             .site-header { padding-top: 0.6rem; padding-bottom: 0.6rem; }
-            .cut-title { --fs: min(10vw, 5.8vh, 58px); }
-            .hero-text {
-                margin-top: clamp(0.7rem, 3vh, 1.2rem);
-                font-size: clamp(0.72rem, 1.9vh, 0.85rem);
-                line-height: 1.45;
-            }
             .shelf-3d { min-height: calc(var(--card-h) + 16px); }
         }
+        @media (max-height: 740px) and (min-width: 768px) {
+            :root { --header-h: 3.8rem; }
+            .site-header { padding-top: 0; padding-bottom: 0; }
+            .receipt img { max-height: min(36vh, 300px); }
+            :root { --card-h: min(300px, 27vh); }
+        }
+        @media (max-height: 740px) and (min-width: 1100px) {
+            :root { --card-h: min(380px, 45vh); }
+            .receipt img { height: min(76vh, calc(100dvh - 6rem)); max-height: none; }
+        }
         @media (max-height: 740px) and (max-width: 767px) {
+            :root { --card-h: min(300px, 26vh); }
+            .receipt img { max-height: min(33vh, 260px); }
             .shelf-3d { padding-top: 26px !important; padding-bottom: 22px !important; }
             .filters-bar { margin-bottom: 0.5rem; }
         }
 
         @media (prefers-reduced-motion: reduce) {
             .card-item { animation: none; }
-            .js .hero-title, .js .hero-text { opacity: 1; }
-            .js.title-ready .hero-title { transition: none; }
+            .js .receipt { opacity: 1; }
+            .js.title-ready .receipt { transition: none; }
             .js .card-img { transition: none; }
         }
     </style>
 </head>
 <body>
-
-    <!-- Filtres du titre : bords de papier déchirés + encre légèrement usée -->
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-        <defs>
-            <filter id="torn" x="-8%" y="-25%" width="116%" height="150%">
-                <feTurbulence type="fractalNoise" baseFrequency="0.045 0.07" numOctaves="3" seed="8" result="n"/>
-                <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G"/>
-            </filter>
-            <filter id="ink" x="-3%" y="-10%" width="106%" height="120%">
-                <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/>
-                <feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G"/>
-            </filter>
-        </defs>
-    </svg>
 
     <!-- Header Navigation : toujours visible sur mobile -->
     <header class="site-header">
@@ -594,23 +570,11 @@
     <!-- Content -->
     <main class="main">
 
-        <!-- Titre en papier découpé + zone de texte (regroupés pour rester collés) -->
-        <div class="hero">
-        <h1 class="hero-title">
-            <span class="cut-title" aria-label="Agathe Rougette">
-                <span class="strip strip-1" aria-hidden="true">
-                    <svg class="paper" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="0.4,13.5 10.5,13.3 20.7,7.0 30.7,9.2 39.4,7.0 50.1,10.7 59.6,7.1 69.5,10.7 79.4,-0.4 89.5,-0.4 101.1,-1.3 100.7,10.1 98.2,21.6 99.7,31.4 95.9,38.8 94.4,50.4 96.6,59.3 96.4,69.3 96.5,78.4 94.3,90.9 93.6,101.7 85.8,95.5 76.5,94.3 68.7,98.9 58.8,95.3 49.4,95.4 41.6,90.2 31.3,90.7 23.7,89.5 14.1,88.1 4.0,85.5 3.6,81.1 3.1,71.2 3.6,64.9 3.2,58.8 2.3,48.4 0.8,42.4 0.5,35.6 3.6,28.2 -0.4,20.8"/></svg>
-                    <span class="word">Agathe</span>
-                </span>
-                <span class="strip strip-2" aria-hidden="true">
-                    <svg class="paper" viewBox="0 0 100 100" preserveAspectRatio="none"><polygon points="4.5,1.7 13.6,1.3 24.0,5.6 32.4,2.6 41.8,3.8 52.1,8.5 61.7,6.6 71.7,13.7 81.2,9.0 90.1,13.1 100.9,14.7 99.0,21.0 97.6,29.2 95.8,39.1 98.7,45.8 98.5,55.5 99.2,66.2 94.0,73.2 97.0,81.1 97.0,92.0 96.4,101.1 86.6,97.4 78.0,90.6 68.2,94.3 57.8,89.2 48.4,92.8 39.4,89.5 29.3,90.2 19.6,94.5 9.8,91.5 -0.9,90.1 -0.7,82.0 0.0,70.9 1.9,61.7 1.6,53.1 2.6,46.6 2.9,35.2 5.5,26.9 2.3,17.8 3.6,10.3"/></svg>
-                    <span class="word">Rougette</span>
-                </span>
-            </span>
-        </h1>
+        <div class="layout">
 
-        <!-- Texte de présentation (modifie le texte ici) -->
-        <p class="hero-text">Étudiante en direction artistique à la Paris School of Luxury, j’imagine des images, des mises en page et des univers de marque colorés, peps et pop. Entre mode, musique et shootings, j’aime les projets qui ont du caractère.</p>
+        <!-- Ticket de caisse (image) : accroché en haut à gauche -->
+        <div class="receipt">
+            <img src="portfolio%20titre.png" alt="Agathe Rougette — Portfolio #01, édition 2026-2027" fetchpriority="high" decoding="async">
         </div>
 
         <!-- Stage 3D -->
@@ -694,6 +658,8 @@
             </div>
         </div>
 
+        </div><!-- /layout -->
+
         <!-- Filtres du bas -->
         <div class="filters-bar">
             <button class="filter-all">Tous</button>
@@ -752,9 +718,9 @@
                 }
             });
 
-            /* Le titre (titre1.png) apparaît en fondu dès que l'image est chargée */
+            /* Le ticket (portfolio titre.png) apparaît en fondu dès que l'image est chargée */
             function showTitle() { root.classList.add('title-ready'); }
-            const titleImg = document.querySelector('.hero-title img');
+            const titleImg = document.querySelector('.receipt img');
             if (!titleImg || (titleImg.complete && titleImg.naturalWidth)) {
                 showTitle();
             } else {
