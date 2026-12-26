@@ -1,431 +1,125 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>DA, Shoot, Retouches — Agathe Rougette</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>DA, Shoot, Retouches — Agathe Rougette</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{background:#f27ab4;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Helvetica,Arial,sans-serif;color:#09090b;line-height:1.5;overflow-x:hidden}
+h1,h2,p,dl,dd,figure{margin:0}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:auto}
+a:focus-visible{outline:3px solid #ECF244;outline-offset:3px}
 
-    <!-- Active le mode "chargement en douceur" dès le tout début -->
-    <script>document.documentElement.classList.add('js');</script>
+header{position:sticky;top:0;z-index:20;background:#f27ab4;border-bottom:4px solid #fff;box-shadow:0 3px 8px rgba(255,255,255,.25);display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between;padding:calc(.8rem + env(safe-area-inset-top,0px)) 2rem .8rem;color:#fff;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.brand{display:flex;align-items:center;gap:.75rem}
+.brand img{height:2.25rem;width:auto}
+nav.menu{display:flex;gap:2.5rem;margin-left:auto;margin-right:1rem}
+nav.menu a:hover{color:#000}
+.cta{background:#fff;color:#f27ab4;border-radius:99px;padding:.7rem 1.4rem}
+.cta:hover{background:#000;color:#fff}
 
-    <!-- Connexion anticipée à Tailwind + chargement prioritaire de la police -->
-    <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
-    <link rel="preload" href="Achilleus%20Script.otf" as="font" type="font/otf" crossorigin>
+main{max-width:1150px;margin:auto;padding:3rem 1.25rem}
+.hero{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:4rem;align-items:start}
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+/* ticket */
+.ticket{background:#fff;color:#f27ab4;padding:1.75rem 1.5rem 2rem;position:relative;margin-bottom:24px}
+.ticket::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 24' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 0H30L15 24Z'/%3E%3C/svg%3E") 0 0/calc(100% / 12) 100% repeat-x}
+.title{font-family:"HelveticaNeue-CondensedBold","Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:clamp(2.9rem,7vw,4.3rem);line-height:.9;letter-spacing:-.02em;text-transform:uppercase;text-align:center}
+.sub{text-align:center;font-style:italic;font-weight:300;font-size:1.15rem;margin:.5rem 0}
+.barcode{height:48px;width:65%;margin:.75rem auto;background:repeating-linear-gradient(90deg,#f27ab4 0 5px,transparent 5px 8px,#f27ab4 8px 10px,transparent 10px 15px,#f27ab4 15px 24px,transparent 24px 27px)}
+.rule{border-top:2px dashed #f27ab4;margin:1rem 0}
+.desc p{color:#27272a;font-weight:600;font-size:1.05rem}
+.desc dt{font-weight:800;text-transform:uppercase;margin-top:1.1rem}
+.desc dd{color:#3f3f46;font-size:.93rem}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:1.5rem}
 
-    <style>
-        @font-face {
-            font-family: 'AchilleusScript';
-            src: url('Achilleus Script.otf') format('opentype');
-            font-weight: normal;
-            font-style: normal;
-            font-display: block;
-        }
+/* visuel principal + étoile */
+.star{position:relative;padding-top:6rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;align-items:end}
+.burst{position:absolute;z-index:2;top:-.5rem;right:-.5rem;width:165px;aspect-ratio:1;display:grid;place-content:center;text-align:center;font-weight:900;font-size:1.15rem;line-height:1.05;text-transform:uppercase;color:#f27ab4;transform:rotate(-7deg)}
+.burst::before{content:"";position:absolute;inset:0;z-index:-1;background:#fff;clip-path:polygon(50% 0,59% 14%,75% 7%,77% 23%,93% 25%,86% 40%,100% 50%,86% 60%,93% 75%,77% 77%,75% 93%,59% 86%,50% 100%,41% 86%,25% 93%,23% 77%,7% 75%,14% 60%,0 50%,14% 40%,7% 25%,23% 23%,25% 7%,41% 14%)}
 
-        html {
-            -webkit-text-size-adjust: 100%;
-            background-color: #ffffff;
-        }
+/* rayons */
+h2{color:#fff;font-family:"HelveticaNeue-CondensedBold","Barlow Condensed","Arial Narrow",sans-serif;font-size:clamp(2.2rem,5vw,3.4rem);text-transform:uppercase;margin:4.5rem 0 1.5rem;line-height:1}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5rem 1.75rem;align-items:end}
+.shelf.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.product{display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.pack{background:#fff;padding:5px;border-radius:7px;box-shadow:0 8px 16px rgba(255,255,255,.25);transform:rotate(var(--r,0deg));transform-origin:50% 100%;transition:transform .35s}
+.pack img{border-radius:4px}
+.product:hover .pack{transform:none}
+figcaption{background:#fff;color:#f27ab4;display:flex;align-items:center;gap:.6rem;min-height:42px;padding:.3rem .7rem;font-size:11px;font-weight:800;text-transform:uppercase;box-shadow:0 3px 8px rgba(255,255,255,.25)}
+figcaption b{font-size:18px}
+figcaption span{flex:1}
 
-        body {
-            margin: 0;
-            padding: 0;
-            background-color: #ffffff;
-            color: #09090b;
-            font-family: sans-serif;
-            min-height: 100vh;
-            min-height: 100dvh;
-            overflow-x: hidden;
-        }
+.pages{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:5rem;font-size:12px;font-weight:700;text-transform:uppercase;color:#fff}
+.pages a{border:1px solid rgba(255,255,255,.6);border-radius:99px;padding:.8rem 1.3rem;background:rgba(255,255,255,.12)}
+.pages a:hover{background:#fff;color:#f27ab4}
+footer{text-align:center;color:#fff;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;padding:1.5rem 1rem calc(1.5rem + env(safe-area-inset-bottom,0px))}
 
-        /* ---------- Chargement en douceur ----------
-           La page reste invisible le temps que Tailwind, la police et les
-           images soient prêts, puis apparaît d'un seul bloc (plus de flash
-           de page "cassée" au début). */
-        .js body {
-            opacity: 0;
-        }
-        .js.ready body {
-            opacity: 1;
-            transition: opacity 0.5s ease-out;
-        }
-
-        /* Petite barre rose pendant le chargement (CSS pur, ne dépend de rien) */
-        #loader {
-            position: fixed;
-            top: 0;
-            left: 0;
-            height: 3px;
-            width: 100%;
-            background: #FA378F;
-            transform-origin: left center;
-            transform: scaleX(0);
-            animation: loader 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-            z-index: 9999;
-            pointer-events: none;
-        }
-        .ready #loader {
-            opacity: 0;
-            transition: opacity 0.3s ease-out;
-        }
-        @keyframes loader {
-            to { transform: scaleX(0.85); }
-        }
-
-        /* Header avec son fond jaune conservé */
-        header {
-            background-color: #ECF244;
-            padding-top: env(safe-area-inset-top, 0px);
-        }
-
-        /* Liens du menu avec survol rose #FA378F */
-        .nav-link {
-            transition: color 0.2s ease-in-out;
-        }
-        .nav-link:hover {
-            color: #FA378F !important;
-        }
-
-        /* Titre de la page */
-        .page-title {
-            font-family: 'AchilleusScript', cursive, sans-serif;
-            font-size: clamp(2.6rem, 11vw, 6rem);
-            line-height: 1.05;
-            color: #09090b;
-        }
-
-        /* ---------- Texte de description ---------- */
-        .desc {
-            max-width: 36rem;
-            text-align: left;
-        }
-        .desc-lead {
-            font-size: clamp(1.05rem, 2.6vw, 1.3rem);
-            font-weight: 600;
-            line-height: 1.45;
-            color: #09090b;
-            text-wrap: pretty;
-            margin: 0 0 1.5rem;
-        }
-        .desc-list {
-            margin: 0;
-            display: grid;
-            gap: 1.1rem;
-        }
-        .desc-item {
-            border-left: 3px solid #FA378F;
-            padding-left: 0.9rem;
-        }
-        .desc-item dt {
-            font-size: 0.95rem;
-            font-weight: 800;
-            color: #09090b;
-            margin-bottom: 0.2rem;
-        }
-        .desc-item dd {
-            margin: 0;
-            font-size: 0.95rem;
-            line-height: 1.6;
-            color: #3f3f46;
-            text-wrap: pretty;
-        }
-        .desc-item em {
-            font-style: italic;
-            color: #09090b;
-        }
-
-        /* ---------- Apparition douce, une fois la page prête ---------- */
-        .js .reveal {
-            opacity: 0;
-            transform: translateY(24px);
-            transition: opacity 0.8s ease-out, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-            transition-delay: var(--d, 0s);
-        }
-        .js .reveal.in {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Le fil rose : il se dessine au fil du défilement */
-        #thread {
-            opacity: 0;
-            transition: opacity 0.6s ease-out;
-        }
-        .ready #thread {
-            opacity: 1;
-        }
-        #thread-path {
-            fill: none;
-            stroke: #FA378F;
-            stroke-width: 5;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-        @media (max-width: 767px) {
-            #thread-path { stroke-width: 4; }
-        }
-
-        /* Petit effet sur les images au survol (ordi) */
-        @media (hover: hover) {
-            .shot img {
-                transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
-            }
-            .shot:hover img {
-                transform: scale(1.02) rotate(-0.4deg);
-                box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
-            }
-        }
-
-        /* Flèches de navigation en bas */
-        .proj-link {
-            transition: color 0.2s ease-in-out, transform 0.2s ease-in-out, background-color 0.2s ease;
-        }
-        .proj-link:hover {
-            color: #FA378F;
-        }
-        .proj-link.prev:hover { transform: translateX(-4px); }
-        .proj-link.next:hover { transform: translateX(4px); }
-
-        @media (prefers-reduced-motion: reduce) {
-            .js.ready body { transition: none; }
-            #loader { animation: none; }
-            #thread { transition: none; }
-            .js .reveal { opacity: 1; transform: none; transition: none; }
-            .shot:hover img { transform: none !important; }
-        }
-
-        footer {
-            padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
-        }
-    </style>
+@media(max-width:800px){
+ header{position:static;padding-left:.75rem;padding-right:.75rem;font-size:9px}
+ nav.menu{gap:.75rem;margin:0}
+ .hero{grid-template-columns:minmax(0,1fr);gap:2.5rem}
+ .shelf,.shelf.two{grid-template-columns:minmax(0,1fr)}
+ .product{width:min(100%,420px);margin:auto}
+ .star{grid-template-columns:minmax(0,1fr)}
+ .burst{width:125px;font-size:.9rem;right:0}
+}
+@media(prefers-reduced-motion:reduce){.pack{transition:none}}
+</style>
 </head>
-<body class="flex flex-col justify-between min-h-screen">
+<body>
+<header>
+ <a class="brand" href="index.html"><img src="header1.gif" alt="Logo Agathe Rougette">Portfolio</a>
+ <nav class="menu"><a href="index.html">Home</a><a href="apropos.html">À propos</a></nav>
+ <a class="cta" href="mecontacter.html">Me contacter</a>
+</header>
 
-    <div id="loader" aria-hidden="true"></div>
+<main>
+ <div class="hero">
+  <section class="ticket desc">
+   <h1 class="title">DA, Shoot, Retouches</h1>
+   <div class="sub">Photographie</div>
+   <div class="barcode" aria-hidden="true"></div>
+   <div class="rule"></div>
+   <p>Un projet de photographie en trois temps : penser l’image, la réaliser en prise de vue, puis la sublimer en post-production, sur différents univers éditoriaux.</p>
+   <dl>
+    <dt>Direction artistique</dt>
+    <dd>Définition de l’intention visuelle pour chaque image : univers, ambiance, palette et cohérence d’ensemble, avant toute prise de vue.</dd>
+    <dt>Shoot</dt>
+    <dd>Réalisation des prises de vue en studio, de la mise en place du sujet à la capture finale, sur des sujets variés : produits et portraits.</dd>
+    <dt>Retouches</dt>
+    <dd>Post-production complète sur Adobe Photoshop : retouche beauté et colorimétrie, détourage, correction de la lumière et des couleurs, jusqu’à un rendu éditorial soigné.</dd>
+    <dt>Livrables</dt>
+    <dd>Une sélection de visuels finalisés : parfum, sneakers et portraits.</dd>
+   </dl>
+   <div class="rule"></div>
+   <div class="total"><span>TOTAL :</span><span>0,00 €</span></div>
+  </section>
 
-    <!-- Header Navigation (Fond Jaune #ECF244), menu visible aussi sur mobile -->
-    <header class="w-full px-3 md:px-8 py-4 md:py-5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-y-3 z-50 shadow-sm shrink-0 sticky top-0">
-        <div class="flex items-center gap-2 md:gap-3 shrink-0">
-            <a href="index.html">
-                <img src="header1.gif" alt="Logo Agathe Rougette" class="h-7 md:h-9 w-auto object-contain" fetchpriority="high" decoding="async">
-            </a>
-            <span class="font-bold text-[10px] md:text-sm tracking-widest uppercase">Portfolio</span>
-        </div>
+  <div class="star">
+   <div class="burst">Les<br>essentiels</div>
+<figure class="product"><div class="pack" style="--r:-2deg"><img src="projet2.png" alt="Portrait sur fond bleu, maquillage"></div><figcaption><b>01</b><span>Portrait bleu</span>0,00 €</figcaption></figure>
+<figure class="product"><div class="pack" style="--r:2deg"><img src="retouchevisage.png" alt="Portrait sur fond orange, grimace"></div><figcaption><b>02</b><span>Portrait orange</span>0,00 €</figcaption></figure>
+  </div>
+ </div>
 
-        <nav class="flex items-center space-x-3 md:space-x-10 text-[9px] md:text-xs font-bold tracking-widest uppercase shrink-0">
-            <a href="index.html" class="nav-link">Menu</a>
-            <a href="apropos.html" class="nav-link">À propos</a>
-        </nav>
+ <h2>Aussi en rayon</h2>
+ <div class="shelf">
+<figure class="product"><div class="pack" style="--r:-1.5deg"><img src="retoucheparfum.png" alt="Parfum Chanel Chance"></div><figcaption><b>03</b><span>Le parfum</span>0,00 €</figcaption></figure>
+<figure class="product"><div class="pack" style="--r:1.5deg"><img src="retouchebasket.png" alt="Sneakers Nike 90"></div><figcaption><b>04</b><span>Les sneakers</span>0,00 €</figcaption></figure>
+<figure class="product"><div class="pack" style="--r:-1deg"><img src="retouchevisage2.png" alt="Portrait en veste en cuir sur fond noir"></div><figcaption><b>05</b><span>Portrait cuir</span>0,00 €</figcaption></figure>
+ </div>
 
-        <a href="mecontacter.html" class="bg-black text-[#FA378F] text-[9px] md:text-xs font-bold uppercase tracking-wider px-3 md:px-6 py-2 md:py-3 rounded-full shadow-lg hover:bg-[#CC1F6D] hover:text-white transition-colors inline-block text-center shrink-0">
-            Me contacter
-        </a>
-    </header>
-
-    <!-- Main Content -->
-    <main class="flex-1 w-full px-5 md:px-10 pt-8 md:pt-12 pb-10 md:pb-16">
-
-        <!-- Titre de la page -->
-        <div class="max-w-[1200px] mx-auto text-center md:text-left mb-8 md:mb-12">
-            <span class="reveal block text-[10px] md:text-xs font-extrabold uppercase tracking-widest text-zinc-700 mb-1">Photographie</span>
-            <h1 class="reveal page-title" style="--d:0.08s">da, shoot, retouches</h1>
-        </div>
-
-        <!-- Galerie : le fil rose est calculé automatiquement d'après la position des images -->
-        <div id="gallery" class="relative max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-y-10 md:gap-y-16 gap-x-6">
-
-            <!-- Fil SVG (se redimensionne et se redessine tout seul) -->
-            <svg id="thread" class="absolute inset-0 pointer-events-none z-0 overflow-visible" aria-hidden="true">
-                <path id="thread-path" d=""/>
-            </svg>
-
-            <!-- 1. Texte de description -->
-            <section class="desc relative z-10 md:col-start-7 md:col-span-6 md:row-start-1 self-start" aria-label="Présentation du projet">
-                <p class="desc-lead reveal" style="--d:0.16s">
-                    Un projet de photographie en trois temps : penser l’image, la réaliser en prise de vue, puis la sublimer en post-production, sur différents univers éditoriaux.
-                </p>
-
-                <dl class="desc-list">
-                    <div class="desc-item reveal" style="--d:0.24s">
-                        <dt>Direction artistique</dt>
-                        <dd>Définition de l’intention visuelle pour chaque image : univers, ambiance, palette et cohérence d’ensemble, avant toute prise de vue.</dd>
-                    </div>
-                    <div class="desc-item reveal" style="--d:0.32s">
-                        <dt>Shoot</dt>
-                        <dd>Réalisation des prises de vue en studio, de la mise en place du sujet à la capture finale, sur des sujets variés : produits et portraits.</dd>
-                    </div>
-                    <div class="desc-item reveal" style="--d:0.4s">
-                        <dt>Retouches</dt>
-                        <dd>Post-production complète sur Adobe Photoshop : retouche beauté et colorimétrie, détourage, correction de la lumière et des couleurs, jusqu’à un rendu éditorial soigné.</dd>
-                    </div>
-                    <div class="desc-item reveal" style="--d:0.48s">
-                        <dt>Livrables</dt>
-                        <dd>Une sélection de visuels finalisés : parfum, sneakers et portraits.</dd>
-                    </div>
-                </dl>
-            </section>
-
-            <!-- 2. Flacon Chanel -->
-            <div class="shot relative z-10 w-4/5 justify-self-start md:w-auto md:justify-self-stretch md:col-start-1 md:col-span-4 md:row-start-1">
-                <img src="retoucheparfum.png" alt="Parfum Chanel Chance" class="reveal w-full h-auto object-cover shadow-md" decoding="async">
-            </div>
-
-            <!-- 3. Baskets Nike -->
-            <div class="shot relative z-10 w-11/12 justify-self-end md:w-auto md:justify-self-stretch md:col-start-6 md:col-span-7 md:row-start-2 md:-mt-24">
-                <img src="retouchebasket.png" alt="Sneakers Nike 90" class="reveal w-full h-auto object-cover shadow-md" decoding="async">
-            </div>
-
-            <!-- 4. Portrait Fond Bleu -->
-            <div class="shot relative z-10 w-full md:col-start-5 md:col-span-8 md:row-start-3">
-                <img src="projet2.png" alt="Portrait fond bleu maquillage" class="reveal w-full h-auto object-cover shadow-md" decoding="async">
-            </div>
-
-            <!-- 5. Portrait Veste en Cuir -->
-            <div class="shot relative z-10 w-4/5 justify-self-start md:w-auto md:justify-self-stretch md:col-start-1 md:col-span-5 md:row-start-4">
-                <img src="retouchevisage2.png" alt="Portrait veste en cuir fond noir" class="reveal w-full h-auto object-cover shadow-md" decoding="async">
-            </div>
-
-            <!-- 6. Portrait Fond Orange -->
-            <div class="shot relative z-10 w-4/5 justify-self-end md:w-auto md:justify-self-stretch md:col-start-8 md:col-span-5 md:row-start-4 md:mt-32">
-                <img src="retouchevisage.png" alt="Portrait fond orange grimace" class="reveal w-full h-auto object-cover shadow-md" decoding="async">
-            </div>
-
-        </div>
-
-        <!-- Navigation entre projets -->
-        <nav class="max-w-[1200px] mx-auto mt-14 md:mt-24 flex items-center justify-between gap-3 text-[10px] md:text-xs font-bold uppercase tracking-widest" aria-label="Projets">
-            <a href="Projet Célene.html" class="proj-link prev bg-white/80 backdrop-blur-sm px-3 py-2 rounded-full">← Projet Célene</a>
-            <a href="index.html" class="proj-link hidden sm:inline-block bg-white/80 backdrop-blur-sm px-3 py-2 rounded-full">Tous les projets</a>
-            <a href="Fascicule.html" class="proj-link next bg-white/80 backdrop-blur-sm px-3 py-2 rounded-full">Fascicule →</a>
-        </nav>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="w-full pt-6 px-4 text-center text-[10px] md:text-xs font-bold uppercase tracking-widest text-zinc-400 border-t border-zinc-100 shrink-0 bg-white z-20">
-        © Agathe Rougette — Tous droits réservés
-    </footer>
-
-    <script>
-        (function () {
-            const root = document.documentElement;
-            const gallery = document.getElementById('gallery');
-            const svg = document.getElementById('thread');
-            const path = document.getElementById('thread-path');
-            const shots = gallery.querySelectorAll('.shot');
-            const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            let len = 0;
-
-            /* Courbe douce qui passe par le centre de chaque image (elle reste derrière les images) */
-            function buildThread() {
-                const r = gallery.getBoundingClientRect();
-                const W = r.width, H = r.height;
-                if (!W || !H) return;
-                svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-                svg.setAttribute('width', W);
-                svg.setAttribute('height', H);
-
-                const pts = [{ x: W * 0.06, y: -10 }];
-                shots.forEach(function (el) {
-                    const b = el.getBoundingClientRect();
-                    pts.push({ x: b.left - r.left + b.width / 2, y: b.top - r.top + b.height / 2 });
-                });
-                pts.push({ x: W * 0.5, y: H + 10 });
-
-                let d = 'M ' + pts[0].x + ',' + pts[0].y;
-                for (let i = 0; i < pts.length - 1; i++) {
-                    const p0 = pts[i - 1] || pts[i];
-                    const p1 = pts[i];
-                    const p2 = pts[i + 1];
-                    const p3 = pts[i + 2] || p2;
-                    const c1x = p1.x + (p2.x - p0.x) / 6;
-                    const c1y = p1.y + (p2.y - p0.y) / 6;
-                    const c2x = p2.x - (p3.x - p1.x) / 6;
-                    const c2y = p2.y - (p3.y - p1.y) / 6;
-                    d += ' C ' + c1x + ',' + c1y + ' ' + c2x + ',' + c2y + ' ' + p2.x + ',' + p2.y;
-                }
-                path.setAttribute('d', d);
-
-                len = path.getTotalLength();
-                path.style.strokeDasharray = len;
-                updateThread();
-            }
-
-            /* Le fil se dessine au fil du défilement */
-            function updateThread() {
-                if (!len) return;
-                if (reduce) { path.style.strokeDashoffset = 0; return; }
-                const r = gallery.getBoundingClientRect();
-                const drawnY = window.innerHeight * 0.85 - r.top;
-                const p = Math.max(0, Math.min(1, drawnY / r.height));
-                path.style.strokeDashoffset = len * (1 - p);
-            }
-
-            /* Apparition des éléments (lancée seulement quand la page est prête) */
-            function startReveals() {
-                const reveals = document.querySelectorAll('.reveal');
-                if ('IntersectionObserver' in window) {
-                    const io = new IntersectionObserver(function (entries) {
-                        entries.forEach(function (e) {
-                            if (e.isIntersecting) {
-                                e.target.classList.add('in');
-                                io.unobserve(e.target);
-                            }
-                        });
-                    }, { threshold: 0.12 });
-                    reveals.forEach(function (el) { io.observe(el); });
-                } else {
-                    reveals.forEach(function (el) { el.classList.add('in'); });
-                }
-            }
-
-            /* Attend que la police et toutes les images soient décodées */
-            function waitForAssets() {
-                const fontReady = (document.fonts && document.fonts.load)
-                    ? document.fonts.load('1em AchilleusScript').catch(function () {})
-                    : Promise.resolve();
-
-                const imgsReady = Array.prototype.map.call(document.images, function (img) {
-                    if (img.decode) return img.decode().catch(function () {});
-                    return new Promise(function (res) {
-                        if (img.complete) return res();
-                        img.addEventListener('load', res);
-                        img.addEventListener('error', res);
-                    });
-                });
-
-                return Promise.all([fontReady].concat(imgsReady));
-            }
-
-            let started = false;
-            function showPage() {
-                if (started) return;
-                started = true;
-                buildThread();                 // le fil est tracé avant l'affichage : plus de saut
-                requestAnimationFrame(function () {
-                    root.classList.add('ready');
-                    startReveals();
-                });
-            }
-
-            /* Sécurité : si une image est lente, on affiche quand même après 3,5 s */
-            const safety = new Promise(function (res) { setTimeout(res, 3500); });
-            const domReady = (document.readyState === 'complete')
-                ? Promise.resolve()
-                : new Promise(function (res) { window.addEventListener('load', res); });
-
-            Promise.race([
-                Promise.all([waitForAssets(), domReady]),
-                safety
-            ]).then(showPage);
-
-            window.addEventListener('resize', buildThread);
-            window.addEventListener('scroll', updateThread, { passive: true });
-            if ('ResizeObserver' in window) new ResizeObserver(buildThread).observe(gallery);
-        })();
-    </script>
-
+ <nav class="pages" aria-label="Projets">
+  <a href="Projet Célene.html">← Projet Célene</a>
+  <a href="index.html">Tous les projets</a>
+  <a href="Fascicule.html">Fascicule →</a>
+ </nav>
+</main>
+<footer>© Agathe Rougette — Tous droits réservés</footer>
 </body>
 </html>
