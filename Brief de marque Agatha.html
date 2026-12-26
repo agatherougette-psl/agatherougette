@@ -1,587 +1,172 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Brief de marque Agatha — Agathe Rougette</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Brief de marque Agatha — Agathe Rougette</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{background:#f27ab4;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Helvetica,Arial,sans-serif;color:#09090b;line-height:1.5;overflow-x:hidden}
+h1,h2,p,dl,dd,figure{margin:0}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:auto}
+a:focus-visible{outline:3px solid #ECF244;outline-offset:3px}
 
-    <!-- Active le mode "chargement en douceur" dès le tout début -->
-    <script>document.documentElement.classList.add('js');</script>
+header{position:sticky;top:0;z-index:20;background:#f27ab4;border-bottom:4px solid #fff;box-shadow:0 3px 8px rgba(255,255,255,.25);display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between;padding:calc(.8rem + env(safe-area-inset-top,0px)) 2rem .8rem;color:#fff;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.brand{display:flex;align-items:center;gap:.75rem}
+.brand img{height:2.25rem;width:auto}
+nav.menu{display:flex;gap:2.5rem;margin-left:auto;margin-right:1rem}
+nav.menu a:hover{color:#000}
+.cta{background:#fff;color:#f27ab4;border-radius:99px;padding:.7rem 1.4rem}
+.cta:hover{background:#000;color:#fff}
 
-    <!-- Connexion anticipée à Tailwind + chargement prioritaire de la police -->
-    <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
-    <link rel="preload" href="Achilleus%20Script.otf" as="font" type="font/otf" crossorigin>
+main{max-width:1150px;margin:auto;padding:3rem 1.25rem}
+.hero{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:4rem;align-items:start}
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+/* ticket */
+.ticket{background:#fff;color:#f27ab4;padding:1.75rem 1.5rem 2rem;position:relative;margin-bottom:24px}
+.ticket::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 24' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 0H30L15 24Z'/%3E%3C/svg%3E") 0 0/calc(100% / 12) 100% repeat-x}
+.title{font-family:"HelveticaNeue-CondensedBold","Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:clamp(2.6rem,11vw,3.9rem);line-height:.9;letter-spacing:-.02em;text-transform:uppercase;text-align:center}
+.sub{text-align:center;font-style:italic;font-weight:300;font-size:1.15rem;margin:.5rem 0}
+.barcode{height:48px;width:65%;margin:.75rem auto;background:repeating-linear-gradient(90deg,#f27ab4 0 5px,transparent 5px 8px,#f27ab4 8px 10px,transparent 10px 15px,#f27ab4 15px 24px,transparent 24px 27px)}
+.rule{border-top:2px dashed #f27ab4;margin:1rem 0}
+.desc p{color:#27272a;font-weight:600;font-size:1.05rem}
+.desc dt{font-weight:800;text-transform:uppercase;margin-top:1.1rem}
+.desc dd{color:#3f3f46;font-size:.93rem}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:1.5rem}
 
-    <style>
-        @font-face {
-            font-family: 'AchilleusScript';
-            src: url('Achilleus Script.otf') format('opentype');
-            font-weight: normal;
-            font-style: normal;
-            font-display: block;
-        }
+/* visuel principal + étoile */
+.star{position:relative;padding-top:6rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;align-items:end}
+.burst{position:absolute;z-index:2;top:-.5rem;right:-.5rem;width:165px;aspect-ratio:1;display:grid;place-content:center;text-align:center;font-weight:900;font-size:1.15rem;line-height:1.05;text-transform:uppercase;color:#f27ab4;transform:rotate(-7deg)}
+.burst::before{content:"";position:absolute;inset:0;z-index:-1;background:#fff;clip-path:polygon(50% 0,59% 14%,75% 7%,77% 23%,93% 25%,86% 40%,100% 50%,86% 60%,93% 75%,77% 77%,75% 93%,59% 86%,50% 100%,41% 86%,25% 93%,23% 77%,7% 75%,14% 60%,0 50%,14% 40%,7% 25%,23% 23%,25% 7%,41% 14%)}
 
-        html {
-            -webkit-text-size-adjust: 100%;
-            background-color: #ffffff;
-        }
+/* rayons */
+h2{color:#fff;font-family:"HelveticaNeue-CondensedBold","Barlow Condensed","Arial Narrow",sans-serif;font-size:clamp(2.2rem,5vw,3.4rem);text-transform:uppercase;margin:4.5rem 0 1.5rem;line-height:1}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5rem 1.75rem;align-items:end}
+.shelf.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.product{display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.pack{background:#fff;padding:5px;border-radius:7px;box-shadow:0 8px 16px rgba(255,255,255,.25);transform:rotate(var(--r,0deg));transform-origin:50% 100%;transition:transform .35s}
+.pack img{border-radius:4px}
+.product:hover .pack{transform:none}
+figcaption{background:#fff;color:#f27ab4;display:flex;align-items:center;gap:.6rem;min-height:42px;padding:.3rem .7rem;font-size:11px;font-weight:800;text-transform:uppercase;box-shadow:0 3px 8px rgba(255,255,255,.25)}
+figcaption b{font-size:18px}
+figcaption span{flex:1}
 
-        body {
-            margin: 0;
-            padding: 0;
-            background-color: #ffffff;
-            color: #09090b;
-            font-family: sans-serif;
-            min-height: 100vh;
-            min-height: 100dvh;
-            overflow-x: hidden;
-        }
+.pages{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:5rem;font-size:12px;font-weight:700;text-transform:uppercase;color:#fff}
+.pages a{border:1px solid rgba(255,255,255,.6);border-radius:99px;padding:.8rem 1.3rem;background:rgba(255,255,255,.12)}
+.pages a:hover{background:#fff;color:#f27ab4}
+footer{text-align:center;color:#fff;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;padding:1.5rem 1rem calc(1.5rem + env(safe-area-inset-bottom,0px))}
 
-        /* ---------- Chargement en douceur ----------
-           La page reste invisible le temps que Tailwind, la police et les
-           premières images soient prêts, puis apparaît d'un seul bloc.
-           Les vidéos, elles, ne se chargent que quand on s'en approche. */
-        .js body {
-            opacity: 0;
-        }
-        .js.ready body {
-            opacity: 1;
-            transition: opacity 0.5s ease-out;
-        }
-
-        /* Petite barre rose pendant le chargement (CSS pur, ne dépend de rien) */
-        #loader {
-            position: fixed;
-            top: 0;
-            left: 0;
-            height: 3px;
-            width: 100%;
-            background: #FA378F;
-            transform-origin: left center;
-            transform: scaleX(0);
-            animation: loader 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-            z-index: 9999;
-            pointer-events: none;
-        }
-        .ready #loader {
-            opacity: 0;
-            transition: opacity 0.3s ease-out;
-        }
-        @keyframes loader {
-            to { transform: scaleX(0.85); }
-        }
-
-        header {
-            background-color: #ECF244;
-            padding-top: env(safe-area-inset-top, 0px);
-        }
-
-        .nav-link {
-            transition: color 0.2s ease-in-out;
-        }
-        .nav-link:hover {
-            color: #FA378F !important;
-        }
-
-        /* Titre de la page */
-        .page-title {
-            font-family: 'AchilleusScript', cursive, sans-serif;
-            font-size: clamp(2.6rem, 11vw, 6rem);
-            line-height: 1.05;
-            color: #09090b;
-        }
-
-        /* ---------- Texte de description ---------- */
-        .desc {
-            max-width: 34rem;
-            text-align: left;
-        }
-        .desc-lead {
-            font-size: clamp(1.05rem, 2.4vw, 1.25rem);
-            font-weight: 600;
-            line-height: 1.45;
-            color: #09090b;
-            text-wrap: pretty;
-            margin: 0 0 1.5rem;
-        }
-        .desc-list {
-            margin: 0;
-            display: grid;
-            gap: 1.1rem;
-        }
-        .desc-item {
-            border-left: 3px solid #FA378F;
-            padding-left: 0.9rem;
-        }
-        .desc-item dt {
-            font-size: 0.95rem;
-            font-weight: 800;
-            color: #09090b;
-            margin-bottom: 0.2rem;
-        }
-        .desc-item dd {
-            margin: 0;
-            font-size: 0.95rem;
-            line-height: 1.6;
-            color: #3f3f46;
-            text-wrap: pretty;
-        }
-        .desc-item em {
-            font-style: italic;
-            color: #09090b;
-        }
-
-        /* ---------- Légendes des rangées (casse normale) ---------- */
-        .cap-title {
-            margin: 0;
-            font-size: 0.95rem;
-            font-weight: 800;
-            line-height: 1.3;
-            color: #09090b;
-        }
-        .cap-sub {
-            margin: 0.1rem 0 0;
-            font-size: 0.85rem;
-            line-height: 1.4;
-            color: #52525b;
-        }
-
-        /* ---------- Apparition douce, une fois la page prête ---------- */
-        .js .reveal {
-            opacity: 0;
-            transform: translateY(24px);
-            transition: opacity 0.8s ease-out, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-            transition-delay: var(--d, 0s);
-        }
-        .js .reveal.in {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Le fil rose : il se dessine au fil du défilement */
-        #thread {
-            opacity: 0;
-            transition: opacity 0.6s ease-out;
-        }
-        .ready #thread {
-            opacity: 1;
-        }
-        #thread-path {
-            fill: none;
-            stroke: #FA378F;
-            stroke-width: 5;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-        @media (max-width: 767px) {
-            #thread-path { stroke-width: 4; }
-        }
-
-        /* Léger zoom au survol des visuels (ordi) */
-        @media (hover: hover) {
-            .media-grid img,
-            .media-grid video {
-                position: relative;
-                transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
-            }
-            .media-grid img:hover,
-            .media-grid video:hover {
-                transform: scale(1.04);
-                z-index: 5;
-                box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
-            }
-        }
-
-        /* Flèches de navigation en bas */
-        .proj-link {
-            transition: color 0.2s ease-in-out, transform 0.2s ease-in-out;
-        }
-        .proj-link:hover {
-            color: #FA378F;
-        }
-        .proj-link.prev:hover { transform: translateX(-4px); }
-        .proj-link.next:hover { transform: translateX(4px); }
-
-        @media (prefers-reduced-motion: reduce) {
-            .js.ready body { transition: none; }
-            #loader { animation: none; }
-            #thread { transition: none; }
-            .js .reveal { opacity: 1; transform: none; transition: none; }
-            .media-grid img:hover, .media-grid video:hover { transform: none !important; }
-        }
-
-        footer {
-            padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
-        }
-    </style>
+@media(max-width:800px){
+ header{position:static;padding-left:.75rem;padding-right:.75rem;font-size:9px}
+ nav.menu{gap:.75rem;margin:0}
+ .hero{grid-template-columns:minmax(0,1fr);gap:2.5rem}
+ .shelf,.shelf.two{grid-template-columns:minmax(0,1fr)}
+ .product{width:min(100%,420px);margin:auto}
+ .star{grid-template-columns:minmax(0,1fr)}
+ .burst{width:125px;font-size:.9rem;right:0}
+}
+@media(prefers-reduced-motion:reduce){.pack{transition:none}}
+.col h2{margin:1.5rem 0 .8rem;font-size:2.2rem}
+.col .shelf{gap:1.25rem}
+.pages{margin-top:2.5rem}
+@media(min-width:801px){
+ main{padding-top:1.25rem}
+ .star{padding-top:2.25rem}
+}
+.col .shelf.two{grid-template-columns:minmax(0,1fr)}
+.col .shelf.two .product{width:100%}
+.suite{margin-top:3rem}
+.col .shelf.three,.shelf.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25rem}
+.pack img,.pack video{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:4px}
+.pack .carre{aspect-ratio:1}
+.pack .large{aspect-ratio:4/3}
+.pack .entier{object-fit:contain}
+.col h2:first-child{margin-top:0}
+.duo{max-width:760px;margin:auto}
+@media(max-width:800px){.col .shelf.three,.shelf.three{gap:1.5rem}}
+</style>
 </head>
-<body class="flex flex-col justify-between min-h-screen">
+<body>
+<header>
+ <a class="brand" href="index.html"><img src="header1.gif" alt="Logo Agathe Rougette">Portfolio</a>
+ <nav class="menu"><a href="index.html">Home</a><a href="apropos.html">À propos</a></nav>
+ <a class="cta" href="mecontacter.html">Me contacter</a>
+</header>
 
-    <div id="loader" aria-hidden="true"></div>
+<main>
+ <div class="hero">
+  <section class="ticket desc">
+   <h1 class="title">Brief de marque Agatha</h1>
+   <div class="sub">Projet de Groupe</div>
+   <div class="barcode" aria-hidden="true"></div>
+   <div class="rule"></div>
+   <p>Projet de groupe à cinq, à partir d’un brief donné par la marque Agatha : créer une campagne pour la fête des mères.</p>
+   <dl>
+    <dt>Le concept : « Du trait au trésor »</dt>
+    <dd>Les premiers trésors de notre vie ne sont pas en or. Ce sont les colliers de pâtes, les dessins accrochés au frigo, les créations maladroites offertes avec fierté. Ces cadeaux d’enfance portent une valeur inestimable : celle du geste pur, de l’intention sincère, de l’amour mis dans chaque trait.</dd>
+    <dt>Le craft comme angle</dt>
+    <dd>Dans une campagne, le craft devient un territoire narratif : il raconte l’origine d’un produit, les mains qui le façonnent, la passion derrière chaque détail et la valeur émotionnelle d’un savoir-faire transmis.</dd>
+    <dt>L’enjeu</dt>
+    <dd>Le craft est un amplificateur d’identité et d’émotion : il rend la marque plus haut de gamme, plus humaine, plus légitime et plus durable, en faisant du savoir-faire un vecteur de sens et de désir.</dd>
+   </dl>
+   <div class="rule"></div>
+   <div class="total"><span>TOTAL :</span><span>0,00 €</span></div>
+  </section>
 
-    <!-- Header Navigation (Fond Jaune #ECF244), menu visible aussi sur mobile -->
-    <header class="w-full px-3 md:px-8 py-4 md:py-5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-y-3 z-50 shadow-sm shrink-0 sticky top-0">
-        <div class="flex items-center gap-2 md:gap-3 shrink-0">
-            <a href="index.html">
-                <img src="header1.gif" alt="Logo Agathe Rougette" class="h-7 md:h-9 w-auto object-contain" fetchpriority="high" decoding="async" data-critical>
-            </a>
-            <span class="font-bold text-[10px] md:text-sm tracking-widest uppercase">Portfolio</span>
-        </div>
+  <div class="col">
+ <h2>Key visuals</h2>
+ <div class="shelf three">
+<figure class="product"><div class="pack" style="--r:1.2deg"><img src="projet4.png" alt="Visuel Agatha 1"></div><figcaption><b>01</b><span>Visuel</span>0,00 €</figcaption></figure>
+<figure class="product"><div class="pack" style="--r:-0.8deg"><img src="kvagatha.png" alt="Visuel Agatha 2"></div><figcaption><b>02</b><span>Visuel</span>0,00 €</figcaption></figure>
+<figure class="product"><div class="pack" style="--r:-1.5deg"><img src="kvagatha2.png" alt="Visuel Agatha 3"></div><figcaption><b>03</b><span>Visuel</span>0,00 €</figcaption></figure>
+ </div>
+ <h2>Vidéos de campagne ↓</h2>
+ <div class="shelf three">
+<figure class="product"><div class="pack" style="--r:1.2deg"><video src="agathavideo1.mp4" muted loop playsinline preload="metadata" aria-label="Vidéo de campagne 1"></video></div><figcaption><b>04</b><span>Vidéo</span>0,00 €</figcaption></figure>
+<figure class="product"><div class="pack" style="--r:-0.8deg"><video src="agathavideo2.mp4" muted loop playsinline preload="metadata" aria-label="Vidéo de campagne 2"></video></div><figcaption><b>05</b><span>Vidéo</span>0,00 €</figcaption></figure>
+<figure class="product"><div class="pack" style="--r:-1.5deg"><video src="agathavideo3.mp4" muted loop playsinline preload="metadata" aria-label="Vidéo de campagne 3"></video></div><figcaption><b>06</b><span>Vidéo</span>0,00 €</figcaption></figure>
+ </div>
+  </div>
+ </div>
 
-        <nav class="flex items-center space-x-3 md:space-x-10 text-[9px] md:text-xs font-bold tracking-widest uppercase shrink-0">
-            <a href="index.html" class="nav-link">Menu</a>
-            <a href="apropos.html" class="nav-link">À propos</a>
-        </nav>
+ <h2>Déclinaison sur supports</h2>
+ <div class="shelf three">
+<figure class="product"><div class="pack" style="--r:1.2deg"><video src="mockupagatha.mp4" muted loop playsinline preload="metadata" aria-label="Campagne sur support, animation"></video></div><figcaption><b>07</b><span>Mockup</span>0,00 €</figcaption></figure>
+<figure class="product"><div class="pack" style="--r:-0.8deg"><img src="mockupext1.png" alt="Campagne en situation 1"></div><figcaption><b>08</b><span>Affichage</span>0,00 €</figcaption></figure>
+<figure class="product"><div class="pack" style="--r:-1.5deg"><img src="mockupext2.png" alt="Campagne en situation 2"></div><figcaption><b>09</b><span>Affichage</span>0,00 €</figcaption></figure>
+ </div>
+ <h2>Boutique et packaging</h2>
+ <div class="shelf two">
+<figure class="product"><div class="pack" style="--r:1.2deg"><img class="carre" src="boutiquemockup2.png" alt="Vitrine boutique Agatha 1"></div><figcaption><b>10</b><span>Vitrine</span>0,00 €</figcaption></figure>
+<figure class="product"><div class="pack" style="--r:-0.8deg"><img class="carre" src="boutiquemockup3.png" alt="Vitrine boutique Agatha 2"></div><figcaption><b>11</b><span>Vitrine</span>0,00 €</figcaption></figure>
+<figure class="product"><div class="pack" style="--r:-1.5deg"><img class="large" src="intboutique.png" alt="Intérieur boutique Agatha"></div><figcaption><b>12</b><span>Boutique</span>0,00 €</figcaption></figure>
+<figure class="product"><div class="pack" style="--r:1.2deg"><img class="large entier" src="mockupboutique.png" alt="Packaging et sac Agatha"></div><figcaption><b>13</b><span>Packaging</span>0,00 €</figcaption></figure>
+ </div>
+ <h2>Réseaux sociaux</h2>
+ <div class="shelf two duo">
+<figure class="product"><div class="pack" style="--r:-0.8deg"><video src="instagatha.mp4" muted loop playsinline preload="metadata" aria-label="Publication Instagram animée"></video></div><figcaption><b>14</b><span>Vidéo Insta</span>0,00 €</figcaption></figure>
+<figure class="product"><div class="pack" style="--r:-1.5deg"><img src="mockupinsta2.png" alt="Campagne sur Instagram"></div><figcaption><b>15</b><span>Instagram</span>0,00 €</figcaption></figure>
+ </div>
 
-        <a href="mecontacter.html" class="bg-black text-[#FA378F] text-[9px] md:text-xs font-bold uppercase tracking-wider px-3 md:px-6 py-2 md:py-3 rounded-full shadow-lg hover:bg-[#CC1F6D] hover:text-white transition-colors inline-block text-center shrink-0">
-            Me contacter
-        </a>
-    </header>
-
-    <!-- Main Content -->
-    <main class="flex-1 w-full px-5 md:px-14 pt-8 md:pt-12 pb-10 md:pb-16">
-
-        <!-- Titre de la page -->
-        <div class="max-w-[1400px] mx-auto text-center md:text-left mb-8 md:mb-14">
-            <span class="reveal block text-[10px] md:text-xs font-extrabold uppercase tracking-widest text-zinc-700 mb-1">Projet de Groupe</span>
-            <h1 class="reveal page-title" style="--d:0.08s">brief de marque agatha</h1>
-        </div>
-
-        <!-- Conteneur global : le fil rose est calculé d'après la position des rangées -->
-        <div id="gallery" class="relative max-w-[1400px] mx-auto">
-
-            <!-- Fil SVG (se redimensionne et se redessine tout seul) -->
-            <svg id="thread" class="absolute inset-0 pointer-events-none z-0 overflow-visible" aria-hidden="true">
-                <defs>
-                    <!-- Le fil est "effacé" autour de chaque texte pour ne jamais le gêner -->
-                    <mask id="thread-mask" maskUnits="userSpaceOnUse">
-                        <rect id="mask-bg" fill="#fff"/>
-                        <g id="mask-holes" fill="#000"></g>
-                    </mask>
-                </defs>
-                <path id="thread-path" d="" mask="url(#thread-mask)"/>
-            </svg>
-
-            <div class="relative z-10 w-full space-y-14 md:space-y-24">
-
-                <!-- RANGÉE 1 : 3 images à gauche + texte de présentation à droite -->
-                <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                    <div class="lg:col-span-7">
-                        <div class="cap no-line reveal mb-3">
-                            <p class="cap-title">Key visuals</p>
-                            <p class="cap-sub">Les visuels de la campagne fête des mères.</p>
-                        </div>
-                        <div class="thread-pt media-grid reveal grid grid-cols-3 gap-2 md:gap-3">
-                            <img src="projet4.png" alt="Visuel Agatha 1" class="w-full aspect-[3/4] object-cover shadow-md bg-zinc-100" decoding="async" fetchpriority="high" data-critical>
-                            <img src="kvagatha.png" alt="Visuel Agatha 2" class="w-full aspect-[3/4] object-cover shadow-md bg-zinc-100" decoding="async" fetchpriority="high" data-critical>
-                            <img src="kvagatha2.png" alt="Visuel Agatha 3" class="w-full aspect-[3/4] object-cover shadow-md bg-zinc-100" decoding="async" fetchpriority="high" data-critical>
-                        </div>
-                    </div>
-
-                    <section class="desc lg:col-span-5 lg:pl-6 pt-1" aria-label="Présentation du projet">
-                        <p class="desc-lead no-line reveal" style="--d:0.1s">
-                            Projet de groupe à cinq, à partir d’un brief donné par la marque Agatha : créer une campagne pour la fête des mères.
-                        </p>
-
-                        <dl class="desc-list">
-                            <div class="desc-item no-line reveal" style="--d:0.18s">
-                                <dt>Le concept : « Du trait au trésor »</dt>
-                                <dd>Les premiers trésors de notre vie ne sont pas en or. Ce sont les colliers de pâtes, les dessins accrochés au frigo, les créations maladroites offertes avec fierté. Ces cadeaux d’enfance portent une valeur inestimable : celle du geste pur, de l’intention sincère, de l’amour mis dans chaque trait.</dd>
-                            </div>
-                            <div class="desc-item no-line reveal" style="--d:0.26s">
-                                <dt>Le craft comme angle</dt>
-                                <dd>Dans une campagne, le craft devient un territoire narratif : il raconte l’origine d’un produit, les mains qui le façonnent, la passion derrière chaque détail et la valeur émotionnelle d’un savoir-faire transmis.</dd>
-                            </div>
-                            <div class="desc-item no-line reveal" style="--d:0.34s">
-                                <dt>L’enjeu</dt>
-                                <dd>Le craft est un amplificateur d’identité et d’émotion : il rend la marque plus haut de gamme, plus humaine, plus légitime et plus durable, en faisant du savoir-faire un vecteur de sens et de désir.</dd>
-                            </div>
-                        </dl>
-                    </section>
-                </section>
-
-                <!-- RANGÉE 2 : 3 vidéos décalées à droite -->
-                <section class="flex justify-start lg:justify-end">
-                    <div class="w-full lg:w-[62%]">
-                        <div class="cap no-line reveal mb-3 text-left lg:text-right">
-                            <p class="cap-title">Vidéos de campagne</p>
-                            <p class="cap-sub">Le concept mis en mouvement.</p>
-                        </div>
-                        <div class="thread-pt media-grid reveal grid grid-cols-3 gap-2 md:gap-3">
-                            <video muted loop playsinline preload="none" class="w-full aspect-[3/4] object-cover shadow-md bg-zinc-100">
-                                <source src="agathavideo1.mp4">
-                                Votre navigateur ne supporte pas la vidéo.
-                            </video>
-                            <video muted loop playsinline preload="none" class="w-full aspect-[3/4] object-cover shadow-md bg-zinc-100">
-                                <source src="agathavideo2.mp4">
-                                Votre navigateur ne supporte pas la vidéo.
-                            </video>
-                            <video muted loop playsinline preload="none" class="w-full aspect-[3/4] object-cover shadow-md bg-zinc-100">
-                                <source src="agathavideo3.mp4">
-                                Votre navigateur ne supporte pas la vidéo.
-                            </video>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- RANGÉE 3 : 1 vidéo + 2 images alignées à gauche -->
-                <section class="flex justify-start">
-                    <div class="w-full lg:w-[62%]">
-                        <div class="cap no-line reveal mb-3">
-                            <p class="cap-title">Déclinaison sur supports</p>
-                            <p class="cap-sub">La campagne mise en situation.</p>
-                        </div>
-                        <div class="thread-pt media-grid reveal grid grid-cols-3 gap-2 md:gap-3">
-                            <video muted loop playsinline preload="none" class="w-full aspect-[3/4] object-cover shadow-md bg-zinc-100">
-                                <source src="mockupagatha.mp4">
-                                Votre navigateur ne supporte pas la vidéo.
-                            </video>
-                            <img src="mockupext1.png" alt="Visuel Agatha 8" class="w-full aspect-[3/4] object-cover shadow-md bg-zinc-100" loading="lazy" decoding="async">
-                            <img src="mockupext2.png" alt="Visuel Agatha 9" class="w-full aspect-[3/4] object-cover shadow-md bg-zinc-100" loading="lazy" decoding="async">
-                        </div>
-                    </div>
-                </section>
-
-                <!-- RANGÉE 4 : Vitrines + Intérieur boutique + Packaging -->
-                <section class="w-full">
-                    <div class="cap no-line reveal lg:ml-[32%] mb-3">
-                        <p class="cap-title">Boutique et packaging</p>
-                        <p class="cap-sub">Vitrines, intérieur boutique et packaging.</p>
-                    </div>
-                    <div class="thread-pt media-grid reveal grid grid-cols-2 md:grid-cols-12 gap-2 md:gap-4 items-start">
-                        <div class="col-span-1 md:col-span-3">
-                            <img src="boutiquemockup2.png" alt="Vitrine boutique Agatha 1" class="w-full aspect-square object-cover shadow-md bg-zinc-100" loading="lazy" decoding="async">
-                        </div>
-                        <div class="col-span-1 md:col-span-3">
-                            <img src="boutiquemockup3.png" alt="Vitrine boutique Agatha 2" class="w-full aspect-square object-cover shadow-md bg-zinc-100" loading="lazy" decoding="async">
-                        </div>
-                        <div class="col-span-2 md:col-span-6">
-                            <div class="grid grid-cols-2 gap-2 md:gap-3">
-                                <img src="intboutique.png" alt="Intérieur boutique Agatha" class="w-full aspect-[4/3] object-cover shadow-md bg-zinc-100" loading="lazy" decoding="async">
-                                <img src="mockupboutique.png" alt="Packaging et sac Agatha" class="w-full aspect-[4/3] object-contain bg-white p-2" loading="lazy" decoding="async">
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- RANGÉE 5 : 1 vidéo + 1 image en bas à gauche/centre -->
-                <section class="flex justify-start lg:pl-[8%]">
-                    <div class="w-full md:w-[60%] lg:w-[45%]">
-                        <div class="cap no-line reveal mb-3 text-center">
-                            <p class="cap-title">Réseaux sociaux</p>
-                            <p class="cap-sub">La campagne déclinée sur Instagram.</p>
-                        </div>
-                        <div class="thread-pt media-grid reveal grid grid-cols-2 gap-2 md:gap-3">
-                            <video muted loop playsinline preload="none" class="w-full aspect-[3/4] object-cover shadow-md bg-zinc-100">
-                                <source src="instagatha.mp4">
-                                Votre navigateur ne supporte pas la vidéo.
-                            </video>
-                            <img src="mockupinsta2.png" alt="Visuel Agatha 11" class="w-full aspect-[3/4] object-cover shadow-md bg-zinc-100" loading="lazy" decoding="async">
-                        </div>
-                    </div>
-                </section>
-
-            </div>
-        </div>
-
-        <!-- Navigation entre projets -->
-        <nav class="max-w-[1400px] mx-auto mt-14 md:mt-24 flex items-center justify-between gap-3 text-[10px] md:text-xs font-bold uppercase tracking-widest" aria-label="Projets">
-            <a href="Fascicule.html" class="proj-link prev bg-white/80 backdrop-blur-sm px-3 py-2 rounded-full">← Fascicule</a>
-            <a href="index.html" class="proj-link hidden sm:inline-block bg-white/80 backdrop-blur-sm px-3 py-2 rounded-full">Tous les projets</a>
-            <a href="mecontacter.html" class="proj-link next bg-white/80 backdrop-blur-sm px-3 py-2 rounded-full">Me contacter →</a>
-        </nav>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="w-full pt-6 px-4 text-center text-[10px] md:text-xs font-bold uppercase tracking-widest text-zinc-400 border-t border-zinc-100 shrink-0 bg-white z-20">
-        © Agathe Rougette — Tous droits réservés
-    </footer>
-
-    <script>
-        (function () {
-            const root = document.documentElement;
-            const gallery = document.getElementById('gallery');
-            const svg = document.getElementById('thread');
-            const path = document.getElementById('thread-path');
-            const points = gallery.querySelectorAll('.thread-pt');
-            const textBlocks = gallery.querySelectorAll('.no-line');
-            const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            let len = 0;
-
-            /* Courbe douce qui passe par le centre de chaque rangée (elle reste derrière) */
-            function buildThread() {
-                const r = gallery.getBoundingClientRect();
-                const W = r.width, H = r.height;
-                if (!W || !H) return;
-                svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-                svg.setAttribute('width', W);
-                svg.setAttribute('height', H);
-
-                const pts = [{ x: W * 0.06, y: -10 }];
-                points.forEach(function (el) {
-                    const b = el.getBoundingClientRect();
-                    pts.push({ x: b.left - r.left + b.width / 2, y: b.top - r.top + b.height / 2 });
-                });
-                pts.push({ x: W * 0.5, y: H + 10 });
-
-                let d = 'M ' + pts[0].x + ',' + pts[0].y;
-                for (let i = 0; i < pts.length - 1; i++) {
-                    const p0 = pts[i - 1] || pts[i];
-                    const p1 = pts[i];
-                    const p2 = pts[i + 1];
-                    const p3 = pts[i + 2] || p2;
-                    const c1x = p1.x + (p2.x - p0.x) / 6;
-                    const c1y = p1.y + (p2.y - p0.y) / 6;
-                    const c2x = p2.x - (p3.x - p1.x) / 6;
-                    const c2y = p2.y - (p3.y - p1.y) / 6;
-                    d += ' C ' + c1x + ',' + c1y + ' ' + c2x + ',' + c2y + ' ' + p2.x + ',' + p2.y;
-                }
-                path.setAttribute('d', d);
-
-                /* Zones de texte : on mesure chaque ligne de texte et on "efface" le fil autour */
-                const bg = document.getElementById('mask-bg');
-                const mask = document.getElementById('thread-mask');
-                const holes = document.getElementById('mask-holes');
-                const pad = 14;
-                [bg, mask].forEach(function (el) {
-                    el.setAttribute('x', -60);
-                    el.setAttribute('y', -60);
-                    el.setAttribute('width', W + 120);
-                    el.setAttribute('height', H + 120);
-                });
-                while (holes.firstChild) holes.removeChild(holes.firstChild);
-                textBlocks.forEach(function (el) {
-                    const range = document.createRange();
-                    range.selectNodeContents(el);
-                    Array.prototype.forEach.call(range.getClientRects(), function (tr) {
-                        if (tr.width < 2 || tr.height < 2) return;
-                        const hole = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-                        hole.setAttribute('x', tr.left - r.left - pad);
-                        hole.setAttribute('y', tr.top - r.top - pad * 0.6);
-                        hole.setAttribute('width', tr.width + pad * 2);
-                        hole.setAttribute('height', tr.height + pad * 1.2);
-                        hole.setAttribute('rx', 6);
-                        holes.appendChild(hole);
-                    });
-                });
-
-                len = path.getTotalLength();
-                path.style.strokeDasharray = len;
-                updateThread();
-            }
-
-            /* Le fil se dessine au fil du défilement */
-            function updateThread() {
-                if (!len) return;
-                if (reduce) { path.style.strokeDashoffset = 0; return; }
-                const r = gallery.getBoundingClientRect();
-                const drawnY = window.innerHeight * 0.85 - r.top;
-                const p = Math.max(0, Math.min(1, drawnY / r.height));
-                path.style.strokeDashoffset = len * (1 - p);
-            }
-
-            /* Recalcule le fil (une seule fois, après les animations d'apparition) */
-            let rebuildTimer;
-            function scheduleBuild() {
-                clearTimeout(rebuildTimer);
-                rebuildTimer = setTimeout(buildThread, 900);
-            }
-
-            /* Apparition des blocs (lancée seulement quand la page est prête) */
-            function startReveals() {
-                const reveals = document.querySelectorAll('.reveal');
-                if ('IntersectionObserver' in window) {
-                    const io = new IntersectionObserver(function (entries) {
-                        entries.forEach(function (e) {
-                            if (e.isIntersecting) {
-                                e.target.classList.add('in');
-                                io.unobserve(e.target);
-                                scheduleBuild();
-                            }
-                        });
-                    }, { threshold: 0.08 });
-                    reveals.forEach(function (el) { io.observe(el); });
-                } else {
-                    reveals.forEach(function (el) { el.classList.add('in'); });
-                    scheduleBuild();
-                }
-            }
-
-            /* Vidéos : elles ne se chargent et ne se lancent que quand on s'en approche,
-               et se mettent en pause quand elles sortent de l'écran */
-            function startVideos() {
-                const videos = document.querySelectorAll('video');
-                if ('IntersectionObserver' in window) {
-                    const vio = new IntersectionObserver(function (entries) {
-                        entries.forEach(function (e) {
-                            const v = e.target;
-                            if (e.isIntersecting) {
-                                const p = v.play();
-                                if (p && p.catch) p.catch(function () {});
-                            } else {
-                                v.pause();
-                            }
-                        });
-                    }, { rootMargin: '250px 0px' });
-                    videos.forEach(function (v) { vio.observe(v); });
-                } else {
-                    videos.forEach(function (v) {
-                        const p = v.play();
-                        if (p && p.catch) p.catch(function () {});
-                    });
-                }
-            }
-
-            /* Attend la police + les images du haut de page (les autres sont chargées à la demande) */
-            function waitForAssets() {
-                const fontReady = (document.fonts && document.fonts.load)
-                    ? document.fonts.load('1em AchilleusScript').catch(function () {})
-                    : Promise.resolve();
-
-                const imgsReady = Array.prototype.map.call(document.querySelectorAll('img[data-critical]'), function (img) {
-                    if (img.decode) return img.decode().catch(function () {});
-                    return new Promise(function (res) {
-                        if (img.complete) return res();
-                        img.addEventListener('load', res);
-                        img.addEventListener('error', res);
-                    });
-                });
-
-                return Promise.all([fontReady].concat(imgsReady));
-            }
-
-            let started = false;
-            function showPage() {
-                if (started) return;
-                started = true;
-                buildThread();                 // le fil est tracé avant l'affichage : plus de saut
-                requestAnimationFrame(function () {
-                    root.classList.add('ready');
-                    startReveals();
-                    startVideos();
-                });
-            }
-
-            /* Sécurité : si une image est lente, on affiche quand même après 3,5 s */
-            const safety = new Promise(function (res) { setTimeout(res, 3500); });
-            const domReady = (document.readyState === 'complete')
-                ? Promise.resolve()
-                : new Promise(function (res) { window.addEventListener('load', res); });
-
-            Promise.race([
-                Promise.all([waitForAssets(), domReady]),
-                safety
-            ]).then(showPage);
-
-            window.addEventListener('resize', scheduleBuild);
-            window.addEventListener('scroll', updateThread, { passive: true });
-            if ('ResizeObserver' in window) new ResizeObserver(scheduleBuild).observe(gallery);
-        })();
-    </script>
-
+ <nav class="pages" aria-label="Projets">
+  <a href="Fascicule.html">← Fascicule</a>
+  <a href="index.html">Tous les projets</a>
+  <a href="mecontacter.html">Me contacter →</a>
+ </nav>
+</main>
+<script>
+/* les vidéos se lancent à l'écran et se mettent en pause en dehors */
+const vids=document.querySelectorAll('video');
+const play=v=>v.play().catch(()=>{});
+if('IntersectionObserver' in window){
+ const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?play(e.target):e.target.pause()),{rootMargin:'200px'});
+ vids.forEach(v=>{v.muted=true;io.observe(v)});
+}else vids.forEach(play);
+</script>
+<footer>© Agathe Rougette — Tous droits réservés</footer>
 </body>
 </html>
+        
