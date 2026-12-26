@@ -38,7 +38,7 @@
 
         @media (min-width: 1100px) {
             :root {
-                --card-h: min(420px, 47vh);
+                --card-h: min(440px, 46vh, 30vw);
                 --card-w: calc(var(--card-h) * 0.686);
                 --card-d: 12px;
             }
@@ -154,27 +154,28 @@
             padding: 0.25rem 0 0;
         }
 
-        /* ---------- Mise en page : ticket à gauche, bibliothèque à droite ---------- */
+        /* ---------- Mise en page : grand ticket collé en haut à gauche, bibliothèque à droite ---------- */
         body { position: relative; }
+        .main { padding: 0; justify-content: flex-start; }
         .layout {
             flex: 1 1 auto;
             width: 100%;
             display: flex;
             flex-direction: column;
             align-items: center;
-            justify-content: center;
         }
         .receipt {
             position: relative;
             z-index: 60;
             flex: 0 0 auto;
-            margin: 0.25rem 0 0.25rem;
+            margin: 0;
+            line-height: 0;
         }
         .receipt img {
             height: auto;
             width: auto;
-            max-height: min(34vh, 300px);
-            max-width: 90vw;
+            max-height: min(43vh, 380px);
+            max-width: 92vw;
             object-fit: contain;
         }
         .js .receipt { opacity: 0; }
@@ -183,35 +184,56 @@
             transition: opacity 0.6s ease-out;
         }
 
+        /* colonne de droite : légende + bibliothèque + menu du bas */
+        .right {
+            flex: 1 1 auto;
+            width: 100%;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .shelf-caption {
+            width: min(88vw, 560px);
+            display: flex;
+            justify-content: space-between;
+            margin: 0.5rem 0 0;
+            padding-bottom: 0.4rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.7);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
         @media (min-width: 768px) {
             :root { --header-h: 4.5rem; }
             .site-header { height: var(--header-h); padding-top: 0; padding-bottom: 0; }
-            .receipt img { max-height: min(40vh, 440px); }
+            .receipt img { max-height: min(44vh, 480px); }
+            .shelf-caption { font-size: 11px; }
         }
         @media (min-width: 1100px) {
             .layout {
                 flex-direction: row;
-                align-items: center;
-                justify-content: flex-start;
+                align-items: stretch;
             }
-            /* le ticket « pend » depuis le haut de la page, par-dessus la bannière */
+            /* le ticket, grand, collé tout en haut de la page, par-dessus la bannière */
             .receipt {
                 align-self: flex-start;
-                margin: calc(var(--header-h) * -1) 0 0 clamp(200px, 15vw, 340px);
+                margin: calc(var(--header-h) * -1) 0 0 clamp(200px, 13vw, 300px);
             }
             .receipt img {
-                height: min(76vh, calc(100dvh - 7rem), 780px);
+                height: min(calc(100dvh - 0.75rem), 1000px);
                 max-height: none;
                 max-width: none;
             }
-            /* la bibliothèque prend toute la place à droite du ticket, un peu décalée vers la droite */
-            .stage-3d {
-                flex: 1 1 0;
-                min-width: 0;
-                width: auto;
-                align-self: center;
-                padding: 0 2vw 0 3vw;
+            .right {
+                padding: 0 clamp(1rem, 3vw, 3rem) 0 clamp(0.5rem, 2vw, 2rem);
             }
+            .shelf-caption { width: min(100%, 600px); }
+            .filters-bar { margin-top: 2.25rem; }
         }
 
         .stage-3d {
@@ -523,6 +545,7 @@
         @media (max-height: 740px) {
             .site-header { padding-top: 0.6rem; padding-bottom: 0.6rem; }
             .shelf-3d { min-height: calc(var(--card-h) + 16px); }
+            .shelf-caption { display: none; }
         }
         @media (max-height: 740px) and (min-width: 768px) {
             :root { --header-h: 3.8rem; }
@@ -531,14 +554,14 @@
             :root { --card-h: min(300px, 27vh); }
         }
         @media (max-height: 740px) and (min-width: 1100px) {
-            :root { --card-h: min(380px, 45vh); }
-            .receipt img { height: min(76vh, calc(100dvh - 6rem)); max-height: none; }
+            :root { --card-h: min(400px, 46vh, 30vw); }
+            .receipt img { height: calc(100dvh - 0.75rem); max-height: none; }
         }
         @media (max-height: 740px) and (max-width: 767px) {
-            :root { --card-h: min(300px, 26vh); }
-            .receipt img { max-height: min(33vh, 260px); }
+            :root { --card-h: min(300px, 24vh); }
+            .receipt img { max-height: min(42vh, 330px); }
             .shelf-3d { padding-top: 26px !important; padding-bottom: 22px !important; }
-            .filters-bar { margin-bottom: 0.5rem; }
+            .filters-bar { margin: 0 0 0.5rem; }
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -576,6 +599,10 @@
         <div class="receipt">
             <img src="portofliotitre.png" alt="Agathe Rougette — Portfolio #01, édition 2026-2027" fetchpriority="high" decoding="async">
         </div>
+
+        <div class="right">
+
+        <p class="shelf-caption"><span>Sélection de projets</span><span>04</span></p>
 
         <!-- Stage 3D -->
         <div class="stage-3d">
@@ -658,8 +685,6 @@
             </div>
         </div>
 
-        </div><!-- /layout -->
-
         <!-- Filtres du bas -->
         <div class="filters-bar">
             <button class="filter-all">Tous</button>
@@ -668,6 +693,9 @@
             <a href="Fascicule.html" class="filter-link">Fascicule</a>
             <a href="Brief de marque Agatha.html" class="filter-link">Brief de marque Agatha</a>
         </div>
+
+        </div><!-- /right -->
+        </div><!-- /layout -->
     </main>
 
     <!-- Chargement : images en fondu, vidéo lancée immédiatement, pages projets préchargées en dernier -->
