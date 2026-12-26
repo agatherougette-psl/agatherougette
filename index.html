@@ -1,771 +1,111 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Agathe Rougette — Portfolio 3D</title>
-
-    <script>document.documentElement.classList.add('js');</script>
-
-    <!-- OPTIMISATION : l'image poster de la vidéo est chargée en priorité,
-         elle s'affiche instantanément avant que la vidéo démarre -->
-    <link rel="preload" href="projet3-poster.webp" as="image" type="image/webp">
-
-    <!-- Plus de Tailwind CDN sur cette page : tout le style est ci-dessous,
-         donc la page s'affiche immédiatement, sans attendre de script externe. -->
-    <style>
-        /* ---------- Base (remplace le reset de Tailwind) ---------- */
-        *, *::before, *::after { box-sizing: border-box; }
-        h1, h4, p { margin: 0; }
-        a { color: inherit; text-decoration: none; }
-        img { display: block; max-width: 100%; }
-        button { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; margin: 0; padding: 0; border: 0; background: none; cursor: pointer; }
-
-        /* Mobile par défaut */
-        :root {
-            --card-h: min(225px, 31vh);
-            --card-w: calc(var(--card-h) * 0.667);
-            --card-d: 8px;
-        }
-
-        @media (min-width: 768px) {
-            :root {
-                --card-h: min(280px, 28vh);
-                --card-w: calc(var(--card-h) * 0.677);
-                --card-d: 10px;
-            }
-        }
-
-        @media (min-width: 1100px) {
-            :root {
-                --card-h: min(440px, 46vh, 30vw);
-                --card-w: calc(var(--card-h) * 0.686);
-                --card-d: 12px;
-            }
-        }
-
-        html {
-            -webkit-text-size-adjust: 100%;
-            line-height: 1.5;
-            background-color: #f27ab4;
-        }
-
-        body {
-            margin: 0;
-            padding: 0;
-            background-color: #f27ab4;
-            color: #09090b;
-            font-family: sans-serif;
-            min-height: 100vh;
-            min-height: 100dvh;
-            overflow-x: hidden;
-            padding-bottom: env(safe-area-inset-bottom, 0px);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        /* ---------- Header ---------- */
-        .site-header {
-            position: relative;
-            z-index: 50;
-            width: 100%;
-            padding: 1rem 0.75rem;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            row-gap: 0.75rem;
-            background-color: transparent;
-        }
-        /* barre blanche qui sépare la bannière de la page, avec une lueur blanche (passe sous le ticket) */
-        .site-header::after {
-            content: "";
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            height: 4px;
-            background: #fff;
-            box-shadow: 0 3px 8px rgba(255, 255, 255, 0.22);
-            pointer-events: none;
-        }
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            flex-shrink: 0;
-        }
-        .brand img {
-            height: 1.75rem;
-            width: auto;
-            object-fit: contain;
-        }
-        .brand span {
-            color: #ffffff;
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-        }
-        .main-nav {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            flex-shrink: 0;
-            font-size: 9px;
-            font-weight: 700;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-        }
-        .nav-link {
-            color: #ffffff;
-            transition: color 0.2s ease-in-out;
-        }
-        .nav-link:hover {
-            color: #000000;
-        }
-        .cta {
-            display: inline-block;
-            flex-shrink: 0;
-            padding: 0.5rem 0.75rem;
-            border-radius: 9999px;
-            background: #fff;
-            color: #f27ab4;
-            font-size: 9px;
-            font-weight: 700;
-            letter-spacing: 0.05em;
-            text-transform: uppercase;
-            text-align: center;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
-            transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
-        }
-        .cta:hover {
-            background: #000;
-            color: #fff;
-        }
-        @media (min-width: 640px) {
-            .site-header { flex-wrap: nowrap; }
-        }
-        @media (min-width: 768px) {
-            .site-header { padding: 1rem 2rem; }
-            .brand { gap: 0.75rem; }
-            .brand img { height: 2.25rem; }
-            .brand span { font-size: 0.875rem; }
-            .main-nav { gap: 2.5rem; font-size: 0.75rem; }
-            .cta { padding: 0.75rem 1.5rem; font-size: 0.75rem; }
-        }
-
-        /* ---------- Contenu ---------- */
-        .main {
-            flex: 1 1 0%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-evenly;
-            padding: 0.25rem 0 0;
-        }
-
-        /* ---------- Mise en page : grand ticket collé en haut à gauche, bibliothèque à droite ---------- */
-        body { position: relative; }
-        .main { padding: 0; justify-content: flex-start; }
-        .layout {
-            flex: 1 1 auto;
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        .receipt {
-            position: relative;
-            z-index: 60;
-            flex: 0 0 auto;
-            margin: 0;
-            line-height: 0;
-        }
-        .receipt img {
-            height: auto;
-            width: auto;
-            max-height: min(43vh, 380px);
-            max-width: 92vw;
-            object-fit: contain;
-        }
-        .js .receipt { opacity: 0; }
-        .js.title-ready .receipt {
-            opacity: 1;
-            transition: opacity 0.6s ease-out;
-        }
-
-        /* colonne de droite : légende + bibliothèque + menu du bas */
-        .right {
-            overflow-x: clip;
-            flex: 1 1 auto;
-            width: 100%;
-            min-width: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-        }
-
-        @media (min-width: 768px) {
-            :root { --header-h: 4.5rem; }
-            .site-header { height: var(--header-h); padding-top: 0; padding-bottom: 0; }
-            .receipt img { max-height: min(44vh, 480px); }
-        }
-        @media (min-width: 1100px) {
-            .layout {
-                flex-direction: row;
-                align-items: stretch;
-            }
-            /* le ticket, grand, collé tout en haut de la page, par-dessus la bannière */
-            .receipt {
-                align-self: flex-start;
-                margin: calc(var(--header-h) * -1) 0 0 clamp(200px, 13vw, 300px);
-            }
-            .receipt img {
-                height: min(calc(100dvh - 0.75rem), 1000px);
-                max-height: none;
-                max-width: none;
-            }
-            .right {
-                padding: 0 clamp(1rem, 3vw, 3rem) 0 clamp(0.5rem, 2vw, 2rem);
-            }
-            .right .filters-bar { margin-top: 1.75rem; }
-            /* menu du bas sur une seule ligne, quelle que soit la largeur de la colonne */
-            .right .filters-bar {
-                flex-wrap: nowrap;
-                white-space: nowrap;
-                gap: 0.25rem;
-                padding: 0.6rem 0.9rem;
-                font-size: clamp(9px, 0.75vw, 12px);
-            }
-            .right .filter-link { padding: 0.375rem 0.5rem; }
-            .right .filter-all { padding: 0.375rem 0.9rem; }
-            /* Home / À propos se rangent à côté du bouton pour ne pas passer sous le ticket */
-            .main-nav { margin-left: auto; margin-right: 2rem; }
-        }
-
-/* ---------- Étagère de supermarché ---------- */
-        .stage {
-            --gap: clamp(0.5rem, 1.3vw, 1.1rem);
-            --plank: 34px;
-            position: relative;
-            align-self: stretch;
-            max-width: 100%;
-            container-type: inline-size;
-            margin: 0.5rem 0;
-        }
-        /* la planche de l'étagère : bande blanche avec une lueur blanche */
-        .stage::after {
-            content: "";
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            height: var(--plank);
-            background: #fff;
-            border-radius: 3px;
-            box-shadow: 0 3px 8px rgba(255, 255, 255, 0.2), inset 0 3px 0 rgba(242, 122, 180, 0.25);
-            z-index: 0;
-        }
-        .shelf-row {
-            position: relative;
-            z-index: 1;
-            display: flex;
-            align-items: flex-end;
-            justify-content: center;
-            gap: var(--gap);
-            padding: 0 0.25rem;
-            min-height: calc(var(--card-h) + var(--plank) + 16px);
-        }
-
-        @keyframes drop {
-            0%   { opacity: 0; transform: translateY(-70px) rotate(calc(var(--r, 0deg) * 4)); }
-            60%  { opacity: 1; transform: translateY(calc(var(--y, 0px) + 8px)) rotate(var(--r, 0deg)); }
-            100% { opacity: 1; transform: translateY(var(--y, 0px)) rotate(var(--r, 0deg)); }
-        }
-
-        /* un « produit » posé de travers sur l'étagère */
-        .product {
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            flex: 0 0 auto;
-            width: min(calc((100cqw - 3 * var(--gap)) / 4), calc(var(--card-h) * 0.625));
-            transform-origin: 50% 100%;
-            transform: translateY(var(--y, 0px)) rotate(var(--r, 0deg));
-            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-            animation: drop 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) backwards;
-            -webkit-tap-highlight-color: transparent;
-            cursor: pointer;
-        }
-        .p-img {
-            position: relative;
-            display: block;
-            width: 100%;
-            aspect-ratio: 5 / 8;
-            border-radius: 6px;
-            overflow: hidden;
-            background: #18181b;
-            /* emballage : liseré blanc + lueur blanche */
-            box-shadow: 0 0 0 4px #fff, 0 8px 16px rgba(255, 255, 255, 0.2);
-        }
-
-        /* Image du produit (vraie balise <img>/<video> : le navigateur la charge en priorité) */
-        .card-img {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: filter 0.3s ease;
-        }
-        .js .card-img {
-            opacity: 0;
-            transition: opacity 0.5s ease-out, filter 0.3s ease;
-        }
-        .js .card-img.is-in {
-            opacity: 1;
-        }
-
-        .card-overlay {
-            position: absolute;
-            inset: 0;
-            padding: 0.7rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            color: #fff;
-            background-image: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0) 60%);
-        }
-        .card-overlay > span {
-            font-size: 9px;
-            font-weight: 800;
-            text-transform: uppercase;
-            color: #ECF244;
-        }
-        .card-overlay h4 {
-            margin-top: 0.125rem;
-            font-size: clamp(0.78rem, 1.05vw, 1rem);
-            font-weight: 800;
-            line-height: 1.2;
-        }
-
-        /* faisceau du lecteur de codes-barres */
-        .laser {
-            position: absolute;
-            left: 0;
-            right: 0;
-            top: 0;
-            height: 3px;
-            background: #fff;
-            box-shadow: 0 0 5px 1px rgba(255, 255, 255, 0.85), 0 0 12px 3px rgba(255, 90, 160, 0.45);
-            opacity: 0;
-            pointer-events: none;
-        }
-        @keyframes scan {
-            0%   { top: 0;    opacity: 0; }
-            10%  { opacity: 1; }
-            90%  { opacity: 1; }
-            100% { top: calc(100% - 3px); opacity: 0; }
-        }
-        @keyframes beep {
-            0%, 100% { transform: scale(1); }
-            40%      { transform: scale(1.18); }
-        }
-
-        /* étiquette-prix collée sur la planche */
-        .p-label {
-            position: relative;
-            z-index: 2;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.4rem;
-            height: var(--plank);
-            padding: 0 0.5rem;
-            color: #f27ab4;
-            font-size: 10px;
-            font-weight: 800;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            transition: background-color 0.2s ease, color 0.2s ease;
-        }
-        .p-label b {
-            font-size: 17px;
-            letter-spacing: -0.03em;
-        }
-        .p-label .bars {
-            flex: 1;
-            height: 15px;
-            background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 3px, currentColor 3px 4px, transparent 4px 7px, currentColor 7px 8px, transparent 8px 9px);
-            opacity: 0.85;
-        }
-        .p-label .price { white-space: nowrap; }
-        .p-label .scan { display: none; }
-
-        /* survol : le produit se redresse et se fait scanner (rien ne se soulève) */
-        @media (hover: hover) {
-            .product:hover { transform: translateY(var(--y, 0px)) rotate(0deg); }
-            .product:hover .laser { animation: scan 0.95s ease-in-out infinite; }
-            .product:hover .card-img { filter: saturate(1.2) contrast(1.05); }
-            .product:hover .p-label { background: #f27ab4; color: #fff; }
-            .product:hover .p-label .idle { display: none; }
-            .product:hover .p-label .scan { display: inline-block; animation: beep 0.5s ease-in-out infinite; }
-        }
-        .product:active .laser { animation: scan 0.6s ease-in-out 1; }
-
-        /* ===== MOBILE : étagère à faire glisser au doigt ===== */
-        @media (max-width: 767px) {
-            .shelf-row {
-                justify-content: flex-start;
-                overflow-x: auto;
-                overflow-y: hidden;
-                -webkit-overflow-scrolling: touch;
-                scroll-snap-type: x mandatory;
-                scrollbar-width: none;
-                gap: 14px;
-                padding: 26px calc(50vw - var(--card-w) / 2) 0;
-                overscroll-behavior-x: contain;
-                min-height: 0;
-            }
-            .shelf-row::-webkit-scrollbar { display: none; }
-            .product {
-                width: var(--card-w);
-                scroll-snap-align: center;
-            }
-        }
-
-/* ---------- Étiquette kitsch « Sélection de projets » (starburst) ---------- */
-        .burst {
-            position: absolute;
-            z-index: 6;
-            right: -0.25rem;
-            /* posée sur l'angle haut-droit du 4e produit */
-            bottom: calc(var(--plank) + min((100cqw - 3 * var(--gap)) / 4, var(--card-h) * 0.625) * 1.6 - 2.2rem);
-            width: clamp(135px, 13.5vw, 205px);
-            aspect-ratio: 300 / 190;
-            pointer-events: none;
-            transform: rotate(-7deg);
-            animation: pop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.55s backwards, wobble 3.4s ease-in-out 1.4s infinite;
-        }
-        .burst svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-        .burst .b-back { fill: #d9468f; }
-        .burst .b-front { fill: #fff; }
-        .burst .b-ring { fill: none; stroke: #f27ab4; stroke-width: 2.2; stroke-dasharray: 5 5; }
-        .burst .b-text {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            font-family: 'Helvetica Neue', Helvetica, 'Arial Black', Arial, sans-serif;
-            font-weight: 900;
-            font-size: clamp(0.8rem, 1.45vw, 1.35rem);
-            line-height: 1;
-            letter-spacing: -0.02em;
-            text-transform: uppercase;
-            color: #f27ab4;
-        }
-        @keyframes pop {
-            from { opacity: 0; transform: rotate(-30deg) scale(0.2); }
-        }
-        @keyframes wobble {
-            0%, 100% { transform: rotate(-7deg) scale(1); }
-            50%      { transform: rotate(-3deg) scale(1.05); }
-        }
-        @media (max-width: 767px) {
-            .burst { top: -20px; bottom: auto; right: 0.1rem; width: 112px; }
-            .burst .b-text { font-size: 0.68rem; }
-        }
-
-        /* ---------- Filtres du bas ---------- */
-        .filters-bar {
-            max-width: 95%;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 0.375rem;
-            margin: 0.25rem 0 0.75rem;
-            padding: 0.625rem 1rem;
-            font-size: 10px;
-            font-weight: 700;
-            text-transform: uppercase;
-            color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.55);
-            border-radius: 1rem;
-            background: rgba(255, 255, 255, 0.12);
-            -webkit-backdrop-filter: blur(12px);
-            backdrop-filter: blur(12px);
-            box-shadow: 0 2px 5px rgba(255, 255, 255, 0.12);
-        }
-        .filter-all {
-            padding: 0.25rem 0.75rem;
-            border-radius: 9999px;
-            background: #fff;
-            color: #f27ab4;
-        }
-        .filter-link {
-            display: inline-block;
-            padding: 0.25rem 0.625rem;
-            transition: color 0.2s ease-in-out;
-        }
-        .filter-link:hover {
-            color: #000000;
-        }
-        @media (min-width: 768px) {
-            .filters-bar {
-                gap: 0.75rem;
-                padding: 0.75rem 1.5rem;
-                font-size: 0.75rem;
-                border-radius: 9999px;
-            }
-            .filter-all { padding: 0.375rem 1rem; }
-            .filter-link { padding: 0.375rem 0.75rem; }
-        }
-        @media (max-width: 767px) {
-            .filters-bar {
-                flex-wrap: nowrap;
-                justify-content: flex-start;
-                overflow-x: auto;
-                scrollbar-width: none;
-                -webkit-overflow-scrolling: touch;
-                white-space: nowrap;
-            }
-            .filters-bar::-webkit-scrollbar {
-                display: none;
-            }
-            .filters-bar > * {
-                flex-shrink: 0;
-            }
-        }
-
-        /* ---------- Écrans peu hauts : tout reste sur une page ---------- */
-        @media (max-height: 740px) {
-            .site-header { padding-top: 0.6rem; padding-bottom: 0.6rem; }
-            .shelf-row { min-height: calc(var(--card-h) + var(--plank) + 10px); }
-        }
-        @media (max-height: 740px) and (min-width: 768px) {
-            :root { --header-h: 3.8rem; }
-            .site-header { padding-top: 0; padding-bottom: 0; }
-            .receipt img { max-height: min(36vh, 300px); }
-            :root { --card-h: min(300px, 27vh); }
-        }
-        @media (max-height: 740px) and (min-width: 1100px) {
-            :root { --card-h: min(400px, 46vh, 30vw); }
-            .receipt img { height: calc(100dvh - 0.75rem); max-height: none; }
-        }
-        @media (max-height: 740px) and (max-width: 767px) {
-            :root { --card-h: min(300px, 24vh); }
-            .receipt img { max-height: min(42vh, 330px); }
-            .shelf-row { padding-top: 20px; }
-            .filters-bar { margin: 0 0 0.5rem; }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .burst { animation: none; }
-            .card-item { animation: none; }
-            .js .receipt { opacity: 1; }
-            .js.title-ready .receipt { transition: none; }
-            .js .card-img { transition: none; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Agathe Rougette — Portfolio 3D</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{background:#f27ab4;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Helvetica,Arial,sans-serif;line-height:1.4;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+:root{--h:4.5rem}
+header{height:var(--h);display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:0 2rem;border-bottom:4px solid #fff;box-shadow:0 3px 8px rgba(255,255,255,.22);color:#fff;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.brand{display:flex;align-items:center;gap:.75rem}
+.brand img{height:2.25rem}
+nav.menu{display:flex;gap:2.5rem;margin:0 2rem 0 auto}
+nav.menu a:hover{color:#000}
+.cta{background:#fff;color:#f27ab4;border-radius:99px;padding:.75rem 1.5rem}
+.cta:hover{background:#000;color:#fff}
+.layout{display:flex;flex-direction:column;align-items:center}
+.receipt{position:relative;z-index:5}
+.right{width:100%;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 1rem}
+.stage{position:relative;width:100%;max-width:1000px;padding-top:6rem}
+.stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;background:#fff;border-radius:3px}
+.shelf{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.1rem;align-items:end;padding:0 .25rem}
+.product{display:block;animation:poser .8s var(--d) backwards}
+@keyframes poser{from{opacity:0;transform:translateY(-70px)}}
+.p-img{position:relative;display:block;aspect-ratio:5/8;margin-bottom:8px;border-radius:6px;background:#18181b;box-shadow:0 0 0 4px #fff;transform:rotate(var(--r));transform-origin:50% 100%;transition:transform .35s}
+.p-img img,.p-img video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:6px}
+.info{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:.7rem;color:#fff;border-radius:6px;background:linear-gradient(to top,rgba(0,0,0,.85),transparent 60%)}
+.info small{font-size:9px;font-weight:800;text-transform:uppercase;color:#ECF244}
+.info strong{font-size:clamp(.75rem,1.05vw,1rem);line-height:1.2}
+.label{position:relative;display:flex;align-items:center;gap:.4rem;height:34px;padding:0 .4rem;background:#fff;color:#f27ab4;font-size:10px;font-weight:800;white-space:nowrap}
+.label b{font-size:17px}
+.bars{flex:1;min-width:0;height:15px;background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 3px,currentColor 3px 4px,transparent 4px 7px)}
+.scan{display:none}
+.laser{position:absolute;left:0;right:0;top:0;height:3px;background:#fff;box-shadow:0 0 8px 2px #fff;opacity:0}
+@keyframes scan{from{top:0}to{top:calc(100% - 3px)}}
+.product:hover .p-img{transform:none}
+.product:hover .laser{opacity:1;animation:scan .95s ease-in-out infinite alternate}
+.product:hover .label{background:#f27ab4;color:#fff}
+.product:hover .idle{display:none}
+.product:hover .scan{display:inline}
+.burst{position:absolute;z-index:3;top:0;right:-.5rem;width:clamp(135px,13.5vw,200px);transform:rotate(-7deg);pointer-events:none;animation:bouge 3.4s ease-in-out infinite}
+@keyframes bouge{50%{transform:rotate(-3deg) scale(1.05)}}
+.burst svg{display:block;width:100%;overflow:visible}
+.burst span{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-weight:900;font-size:clamp(.8rem,1.4vw,1.3rem);line-height:1;text-transform:uppercase;color:#f27ab4}
+.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:.25rem;margin:1.75rem 0;padding:.6rem .9rem;border:1px solid rgba(255,255,255,.55);border-radius:2rem;background:rgba(255,255,255,.12);color:#fff;font-size:clamp(9px,.75vw,12px);font-weight:700;text-transform:uppercase}
+.filters a{padding:.375rem .5rem;border-radius:99px}
+.filters a:hover{color:#000}
+.filters a.all{background:#fff;color:#f27ab4;padding-inline:.9rem}
+  /* ticket de caisse */
+  .receipt { line-height: 1.35; width: 23em; font-size: clamp(10px, 3vw, 13px); font-family: Helvetica, Arial, sans-serif; color: #f27ab4; margin-bottom: 1.8em; }
+  .t-paper { position: relative; background: #fff; padding: .8em 1.2em 1em; text-align: center; }
+  .t-paper::after { content: ""; position: absolute; left: 0; right: 0; top: calc(100% - 1px); height: 1.8em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 24' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 0H30L15 24Z'/%3E%3C/svg%3E") 0 0 / calc(100% / 12) 100% repeat-x; }
+  .t-title, .t-head { font-family: "HelveticaNeue-CondensedBold", "Barlow Condensed", "Arial Narrow", sans-serif; font-weight: 800; text-transform: uppercase; }
+  .t-title { margin: 0; font-size: 2.7em; line-height: 1; white-space: nowrap; }
+  .t-info { font-style: italic; font-weight: 300; font-size: 1.15em; }
+  .t-bar { height: 3em; width: 60%; margin: .6em auto .8em; background: repeating-linear-gradient(90deg, #f27ab4 0 5px, transparent 5px 8px, #f27ab4 8px 10px, transparent 10px 15px, #f27ab4 15px 24px, transparent 24px 27px); }
+  .t-line { display: flex; justify-content: space-between; }
+  .t-head { font-size: 1.9em; }
+  .t-ed { text-align: left; font-weight: 300; font-size: 1.2em; margin-bottom: 1em; }
+  .t-row { display: grid; grid-template-columns: 4em 1fr 2em; text-align: left; line-height: 2.1em; }
+  .t-row span:last-child { text-align: right; }
+  .t-rule { border-top: 2px dashed #f27ab4; margin: .5em 0; }
+  
+@media(min-width:1100px){
+ .layout{flex-direction:row;align-items:stretch;min-height:calc(100dvh - var(--h))}
+ .receipt{align-self:flex-start;flex:none;margin:calc(var(--h) * -1) 0 1.8em clamp(200px,13vw,300px);font-size:min(calc((100dvh - .75rem) / 41),1.5vw)}
+ .right{flex:1;padding:0 2.5rem 0 2rem}
+}
+@media(max-width:767px){
+ header{padding:0 .75rem;font-size:9px;gap:.4rem}
+ .brand{gap:.4rem}.brand img{height:1.75rem}
+ nav.menu{gap:.6rem;margin:0 0 0 auto}
+ .cta{padding:.5rem .7rem}
+ .shelf{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:26px 20vw 0;scrollbar-width:none}
+ .stage{padding-top:4rem;margin-inline:-1rem;width:100vw}
+ .product{flex:0 0 60vw;max-width:230px;scroll-snap-align:center}
+ .burst{width:112px;right:.25rem}
+}
+@media(prefers-reduced-motion:reduce){.product,.burst{animation:none}}
+</style>
 </head>
 <body>
-
-    <!-- Header Navigation : toujours visible sur mobile -->
-    <header class="site-header">
-        <div class="brand">
-            <!-- OPTIMISATION : fetchpriority="high" retiré, le logo ne bloque plus le chargement des cartes -->
-            <img src="header1.gif" alt="Logo Agathe Rougette" decoding="async">
-            <span>Portfolio</span>
-        </div>
-
-        <nav class="main-nav">
-            <a href="index.html" class="nav-link">Home</a>
-            <a href="apropos.html" class="nav-link">À propos</a>
-        </nav>
-
-        <a href="mecontacter.html" class="cta">Me contacter</a>
-    </header>
-
-    <!-- Content -->
-    <main class="main">
-
-        <div class="layout">
-
-        <!-- Ticket de caisse (image) : accroché en haut à gauche -->
-        <div class="receipt">
-            <img src="portofliotitre.png" alt="Agathe Rougette — Portfolio #01, édition 2026-2027" fetchpriority="high" decoding="async">
-        </div>
-
-        <div class="right">
-
-        <!-- Étagère de supermarché : chaque projet est un « produit » avec son étiquette-prix -->
-        <div class="stage">
-            <!-- Étiquette kitsch (starburst) : modifie le texte ici -->
-            <div class="burst" aria-label="Sélection de projets">
-                <svg viewBox="0 0 300 190" aria-hidden="true">
-                    <polygon class="b-back" points="150.0,11.8 168.3,33.8 199.2,13.0 202.1,41.8 240.9,29.3 233.3,53.8 264.0,55.0 254.3,72.6 279.3,81.2 259.8,95.0 279.9,108.9 248.2,116.1 270.5,137.2 238.9,138.9 235.5,156.8 203.3,149.4 199.0,176.7 170.5,163.4 150.0,181.3 131.0,158.4 98.6,180.7 98.1,148.0 54.9,163.8 67.6,135.8 34.4,135.5 51.4,116.1 15.3,109.4 34.2,95.0 17.9,80.9 44.6,72.4 25.8,51.5 66.6,53.8 59.0,29.2 98.0,41.9 105.0,19.9 131.5,33.3" transform="translate(7 8)"/>
-                    <polygon class="b-front" points="150.0,11.8 168.3,33.8 199.2,13.0 202.1,41.8 240.9,29.3 233.3,53.8 264.0,55.0 254.3,72.6 279.3,81.2 259.8,95.0 279.9,108.9 248.2,116.1 270.5,137.2 238.9,138.9 235.5,156.8 203.3,149.4 199.0,176.7 170.5,163.4 150.0,181.3 131.0,158.4 98.6,180.7 98.1,148.0 54.9,163.8 67.6,135.8 34.4,135.5 51.4,116.1 15.3,109.4 34.2,95.0 17.9,80.9 44.6,72.4 25.8,51.5 66.6,53.8 59.0,29.2 98.0,41.9 105.0,19.9 131.5,33.3"/>
-                    <polygon class="b-ring" points="150.0,26.8 165.4,44.8 191.3,27.8 193.8,51.4 226.4,41.1 220.0,61.2 245.8,62.2 237.6,76.6 258.6,83.7 242.2,95.0 259.1,106.4 232.5,112.3 251.2,129.6 224.7,131.0 221.8,145.7 194.8,139.6 191.2,162.0 167.2,151.1 150.0,165.8 134.0,147.0 106.8,165.3 106.4,138.5 70.1,151.4 80.8,128.5 52.9,128.2 67.2,112.3 36.9,106.8 52.7,95.0 39.0,83.4 61.5,76.5 45.7,59.3 79.9,61.2 73.6,41.0 106.3,51.5 112.2,33.4 134.5,44.4"/>
-                </svg>
-                <span class="b-text">Sélection<br>de projets</span>
-            </div>
-
-            <div id="shelf-container" class="shelf-row">
-
-                <!-- Produit 01 : Projet Célene -->
-                <a href="Projet Célene.html" class="card-item product" style="--d: 0.05s; --r: -2.6deg; --y: 8px;">
-                    <span class="p-img">
-                        <img class="card-img" src="projet1.webp" alt="" fetchpriority="high" decoding="async">
-                        <span class="card-overlay"><span>Projet Personnel</span><h4>Projet Célene</h4></span>
-                        <i class="laser"></i>
-                    </span>
-                    <span class="p-label"><b>01</b><i class="bars"></i><span class="price"><span class="idle">0,00 €</span><span class="scan">Scanné ✓</span></span></span>
-                </a>
-
-                <!-- Produit 02 : DA, Shoot, Retouches -->
-                <a href="DA, Shoot, Retouches.html" class="card-item product" style="--d: 0.12s; --r: 2deg; --y: 0px;">
-                    <span class="p-img">
-                        <img class="card-img" src="projet2.webp" alt="" fetchpriority="high" decoding="async">
-                        <span class="card-overlay"><span>Photographie</span><h4>DA, Shoot, Retouches</h4></span>
-                        <i class="laser"></i>
-                    </span>
-                    <span class="p-label"><b>02</b><i class="bars"></i><span class="price"><span class="idle">0,00 €</span><span class="scan">Scanné ✓</span></span></span>
-                </a>
-
-                <!-- Produit 03 : Fascicule (vidéo mp4 en boucle, muette)
-                     OPTIMISATION : poster = image affichée instantanément, la vidéo prend le relais -->
-                <a href="Fascicule.html" class="card-item product" style="--d: 0.19s; --r: -1.4deg; --y: 12px;">
-                    <span class="p-img">
-                        <video class="card-img" poster="projet3-poster.webp" autoplay muted loop playsinline preload="auto" disablepictureinpicture aria-hidden="true"><source src="projet3.mp4" type="video/mp4"></video>
-                        <span class="card-overlay"><span>Indesign</span><h4>Fascicule</h4></span>
-                        <i class="laser"></i>
-                    </span>
-                    <span class="p-label"><b>03</b><i class="bars"></i><span class="price"><span class="idle">0,00 €</span><span class="scan">Scanné ✓</span></span></span>
-                </a>
-
-                <!-- Produit 04 : Brief de marque Agatha -->
-                <a href="Brief de marque Agatha.html" class="card-item product" style="--d: 0.26s; --r: 3deg; --y: 3px;">
-                    <span class="p-img">
-                        <img class="card-img" src="projet4.webp" alt="" loading="lazy" decoding="async">
-                        <span class="card-overlay"><span>Projet de Groupe</span><h4>Brief de marque Agatha</h4></span>
-                        <i class="laser"></i>
-                    </span>
-                    <span class="p-label"><b>04</b><i class="bars"></i><span class="price"><span class="idle">0,00 €</span><span class="scan">Scanné ✓</span></span></span>
-                </a>
-
-            </div>
-        </div>
-
-        <!-- Filtres du bas -->
-        <div class="filters-bar">
-            <button class="filter-all">Tous</button>
-            <a href="Projet Célene.html" class="filter-link">Projet Célene</a>
-            <a href="DA, Shoot, Retouches.html" class="filter-link">DA, Shoot, Retouches</a>
-            <a href="Fascicule.html" class="filter-link">Fascicule</a>
-            <a href="Brief de marque Agatha.html" class="filter-link">Brief de marque Agatha</a>
-        </div>
-
-        </div><!-- /right -->
-        </div><!-- /layout -->
-    </main>
-
-    <!-- Chargement : images en fondu, vidéo lancée immédiatement, pages projets préchargées en dernier -->
-    <script>
-        (function () {
-            const root = document.documentElement;
-            let videoStarted = false;
-            let pageLoaded = false;
-
-            /* Les images apparaissent en fondu dès qu'elles sont prêtes */
-            function show(img) { img.classList.add('is-in'); }
-            document.querySelectorAll('.card-img').forEach(function (img) {
-                if (img.tagName === 'VIDEO') {
-                    /* Vidéo de la carte Fascicule : muette, en boucle, lancée tout de suite.
-                       OPTIMISATION : elle est visible immédiatement (le poster s'affiche),
-                       on n'attend plus que la vidéo soit chargée. */
-                    img.muted = true;
-                    img.defaultMuted = true;
-                    img.loop = true;
-                    img.playsInline = true;
-
-                    show(img);
-
-                    const tryPlay = function () {
-                        const p = img.play();
-                        if (p && p.catch) p.catch(function () {});
-                    };
-                    tryPlay();
-                    img.addEventListener('canplay', tryPlay, { once: true });
-                    img.addEventListener('playing', function () {
-                        videoStarted = true;
-                        maybePrefetch();
-                    }, { once: true });
-
-                    /* Si le navigateur bloque la lecture automatique : le 1er geste de la visiteuse la lance */
-                    ['pointerdown', 'touchstart', 'scroll', 'keydown'].forEach(function (ev) {
-                        window.addEventListener(ev, function onFirst() {
-                            window.removeEventListener(ev, onFirst);
-                            if (img.paused) tryPlay();
-                        }, { passive: true });
-                    });
-                    return;
-                }
-                if (img.complete && img.naturalWidth) show(img);
-                else {
-                    img.addEventListener('load', function () { show(img); });
-                    img.addEventListener('error', function () { show(img); });
-                }
-            });
-
-            /* Le ticket (portofliotitre.png) apparaît en fondu dès que l'image est chargée */
-            function showTitle() { root.classList.add('title-ready'); }
-            const titleImg = document.querySelector('.receipt img');
-            if (!titleImg || (titleImg.complete && titleImg.naturalWidth)) {
-                showTitle();
-            } else {
-                titleImg.addEventListener('load', showTitle, { once: true });
-                titleImg.addEventListener('error', showTitle, { once: true });
-                setTimeout(showTitle, 1500);               // sécurité
-            }
-
-            /* On précharge les pages projets en arrière-plan, mais seulement quand la vidéo
-               tourne déjà (ou après 4 s), pour ne pas ralentir son démarrage */
-            function prefetchPages() {
-                const conn = navigator.connection;
-                if (conn && conn.saveData) return;         // on respecte le mode économie de données
-                document.querySelectorAll('a.card-item[href]').forEach(function (a) {
-                    const l = document.createElement('link');
-                    l.rel = 'prefetch';
-                    l.href = a.href;
-                    document.head.appendChild(l);
-                });
-            }
-
-            let prefetched = false;
-            function maybePrefetch() {
-                if (prefetched || !pageLoaded || !videoStarted) return;
-                prefetched = true;
-                (window.requestIdleCallback || function (fn) { setTimeout(fn, 500); })(prefetchPages);
-            }
-
-            function afterLoad() {
-                pageLoaded = true;
-                maybePrefetch();
-                setTimeout(function () {                   // sécurité : si la vidéo ne démarre pas
-                    videoStarted = true;
-                    maybePrefetch();
-                }, 4000);
-            }
-            if (document.readyState === 'complete') afterLoad();
-            else window.addEventListener('load', afterLoad);
-        })();
-    </script>
-
-
+<header>
+<div class="brand"><img src="header1.gif" alt="Logo Agathe Rougette">Portfolio</div>
+<nav class="menu"><a href="index.html">Home</a><a href="apropos.html">À propos</a></nav>
+<a class="cta" href="mecontacter.html">Me contacter</a>
+</header>
+<main class="layout">
+<div class="receipt"><div class="t-paper"><h1 class="t-title">Agathe Rougette</h1><div class="t-info">Paris<br>Tel. +33 665488879<br>rougette.agathe9@gmail.com</div><div class="t-bar" aria-hidden="true"></div><div class="t-line t-head"><span>Portfolio</span><span>#01</span></div><div class="t-ed">edition 2026-2027</div><div class="t-row"><span>QUANT</span><span>DESC</span><span>LVL</span></div><div class="t-rule"></div><div class="t-row"><span>x2</span><span>Direction artistique</span><span>A</span></div><div class="t-row"><span>x2</span><span>Branding &amp; identité</span><span>A</span></div><div class="t-row"><span>x2</span><span>Édition &amp; print</span><span>A</span></div><div class="t-row"><span>x2</span><span>Social media &amp; contenu</span><span>A</span></div><div class="t-row"><span>x2</span><span>Photographie &amp; retouche</span><span>A</span></div><div class="t-row"><span>x2</span><span>IA &amp; prototypage</span><span>A</span></div><div class="t-rule"></div><div class="t-line t-head"><span>TOTAL :</span><span>!¨^#?</span></div><div class="t-rule"></div></div></div>
+<div class="right">
+<div class="stage">
+<div class="burst">
+<svg viewBox="0 0 300 190" aria-hidden="true"><defs><polygon id="etoile" points="150,12 168,34 199,13 202,42 241,29 233,54 264,55 254,73 279,81 260,95 280,109 248,116 271,137 239,139 236,157 203,149 199,177 171,163 150,181 131,158 99,181 98,148 55,164 68,136 34,136 51,116 15,109 34,95 18,81 45,72 26,52 67,54 59,29 98,42 105,20 132,33"/></defs><use href="#etoile" x="7" y="8" fill="#d9468f"/><use href="#etoile" fill="#fff"/></svg>
+<span>Sélection<br>de projets</span>
+</div>
+<div class="shelf">
+<a class="product" href="Projet Célene.html" style="--r:-2.6deg;--d:0.07s"><span class="p-img"><img src="projet1.webp" alt=""><span class="info"><small>Projet Personnel</small><strong>Projet Célene</strong></span><i class="laser"></i></span><span class="label"><b>01</b><i class="bars"></i><span><span class="idle">0,00 €</span><span class="scan">Scanné ✓</span></span></span></a>
+<a class="product" href="DA, Shoot, Retouches.html" style="--r:2deg;--d:0.14s"><span class="p-img"><img src="projet2.webp" alt=""><span class="info"><small>Photographie</small><strong>DA, Shoot, Retouches</strong></span><i class="laser"></i></span><span class="label"><b>02</b><i class="bars"></i><span><span class="idle">0,00 €</span><span class="scan">Scanné ✓</span></span></span></a>
+<a class="product" href="Fascicule.html" style="--r:-1.4deg;--d:0.21000000000000002s"><span class="p-img"><video src="projet3.mp4" poster="projet3-poster.webp" autoplay muted loop playsinline></video><span class="info"><small>Indesign</small><strong>Fascicule</strong></span><i class="laser"></i></span><span class="label"><b>03</b><i class="bars"></i><span><span class="idle">0,00 €</span><span class="scan">Scanné ✓</span></span></span></a>
+<a class="product" href="Brief de marque Agatha.html" style="--r:3deg;--d:0.28s"><span class="p-img"><img src="projet4.webp" alt=""><span class="info"><small>Projet de Groupe</small><strong>Brief de marque Agatha</strong></span><i class="laser"></i></span><span class="label"><b>04</b><i class="bars"></i><span><span class="idle">0,00 €</span><span class="scan">Scanné ✓</span></span></span></a>
+</div>
+</div>
+<nav class="filters"><a class="all" href="index.html">Tous</a><a href="Projet Célene.html">Projet Célene</a><a href="DA, Shoot, Retouches.html">DA, Shoot, Retouches</a><a href="Fascicule.html">Fascicule</a><a href="Brief de marque Agatha.html">Brief de marque Agatha</a></nav>
+</div>
+</main>
 </body>
 </html>
