@@ -1,309 +1,131 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Me contacter — Agathe Rougette</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Me contacter — Agathe Rougette</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{background:#f27ab4;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Helvetica,Arial,sans-serif;color:#09090b;line-height:1.5;overflow-x:hidden}
+h1,h2,p,dl,dd,figure{margin:0}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:auto}
+a:focus-visible{outline:3px solid #ECF244;outline-offset:3px}
 
-    <!-- Évite le flash : la page reste masquée jusqu'à ce que tout soit prêt (voir script en bas) -->
-    <script>document.documentElement.classList.add('js');</script>
+header{position:sticky;top:0;z-index:20;background:#f27ab4;border-bottom:4px solid #fff;box-shadow:0 3px 8px rgba(255,255,255,.25);display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between;padding:calc(.8rem + env(safe-area-inset-top,0px)) 2rem .8rem;color:#fff;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.brand{display:flex;align-items:center;gap:.75rem}
+.brand img{height:2.25rem;width:auto}
+nav.menu{display:flex;gap:2.5rem;margin-left:auto;margin-right:1rem}
+nav.menu a:hover{color:#000}
+.cta{background:#fff;color:#f27ab4;border-radius:99px;padding:.7rem 1.4rem}
+.cta:hover{background:#000;color:#fff}
 
-    <!-- Chargement anticipé de la police et de Tailwind -->
-    <link rel="preload" href="Achilleus%20Script.otf" as="font" type="font/otf" crossorigin>
-    <link rel="preconnect" href="https://cdn.tailwindcss.com">
+main{max-width:1150px;margin:auto;padding:3rem 1.25rem}
+.hero{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:4rem;align-items:start}
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+/* ticket */
+.ticket{background:#fff;color:#f27ab4;padding:1.75rem 1.5rem 2rem;position:relative;margin-bottom:24px}
+.ticket::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 24' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 0H30L15 24Z'/%3E%3C/svg%3E") 0 0/calc(100% / 12) 100% repeat-x}
+.title{font-family:"HelveticaNeue-CondensedBold","Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:clamp(3rem,14vw,5rem);line-height:.9;letter-spacing:-.02em;text-transform:uppercase;text-align:center}
+.sub{text-align:center;font-style:italic;font-weight:300;font-size:1.15rem;margin:.5rem 0}
+.barcode{height:48px;width:65%;margin:.75rem auto;background:repeating-linear-gradient(90deg,#f27ab4 0 5px,transparent 5px 8px,#f27ab4 8px 10px,transparent 10px 15px,#f27ab4 15px 24px,transparent 24px 27px)}
+.rule{border-top:2px dashed #f27ab4;margin:1rem 0}
+.desc p{color:#27272a;font-weight:600;font-size:1.05rem}
+.desc dt{font-weight:800;text-transform:uppercase;margin-top:1.1rem}
+.desc dd{color:#3f3f46;font-size:.93rem}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:1.5rem}
 
-    <style>
-        /* Déclaration de la police personnalisée */
-        @font-face {
-            font-family: 'AchilleusScript';
-            src: url('Achilleus Script.otf') format('opentype');
-            font-weight: normal;
-            font-style: normal;
-            font-display: block;
-        }
+/* visuel principal + étoile */
+.star{position:relative;padding-top:6rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;align-items:end}
+.burst{position:absolute;z-index:2;top:-.5rem;right:-.5rem;width:165px;aspect-ratio:1;display:grid;place-content:center;text-align:center;font-weight:900;font-size:1.15rem;line-height:1.05;text-transform:uppercase;color:#f27ab4;transform:rotate(-7deg)}
+.burst::before{content:"";position:absolute;inset:0;z-index:-1;background:#fff;clip-path:polygon(50% 0,59% 14%,75% 7%,77% 23%,93% 25%,86% 40%,100% 50%,86% 60%,93% 75%,77% 77%,75% 93%,59% 86%,50% 100%,41% 86%,25% 93%,23% 77%,7% 75%,14% 60%,0 50%,14% 40%,7% 25%,23% 23%,25% 7%,41% 14%)}
 
-        html {
-            -webkit-text-size-adjust: 100%;
-        }
+/* rayons */
+h2{color:#fff;font-family:"HelveticaNeue-CondensedBold","Barlow Condensed","Arial Narrow",sans-serif;font-size:clamp(2.2rem,5vw,3.4rem);text-transform:uppercase;margin:4.5rem 0 1.5rem;line-height:1}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5rem 1.75rem;align-items:end}
+.shelf.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.product{display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.pack{background:#fff;padding:5px;border-radius:7px;box-shadow:0 8px 16px rgba(255,255,255,.25);transform:rotate(var(--r,0deg));transform-origin:50% 100%;transition:transform .35s}
+.pack img{border-radius:4px}
+.product:hover .pack{transform:none}
+figcaption{background:#fff;color:#f27ab4;display:flex;align-items:center;gap:.6rem;min-height:42px;padding:.3rem .7rem;font-size:11px;font-weight:800;text-transform:uppercase;box-shadow:0 3px 8px rgba(255,255,255,.25)}
+figcaption b{font-size:18px}
+figcaption span{flex:1}
 
-        body {
-            margin: 0;
-            padding: 0;
-            background-color: #ECF244;
-            color: #09090b;
-            font-family: sans-serif;
-            min-height: 100vh;
-            min-height: 100dvh;
-            overflow-x: hidden;
-            padding-top: env(safe-area-inset-top, 0px);
-        }
+.pages{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:5rem;font-size:12px;font-weight:700;text-transform:uppercase;color:#fff}
+.pages a{border:1px solid rgba(255,255,255,.6);border-radius:99px;padding:.8rem 1.3rem;background:rgba(255,255,255,.12)}
+.pages a:hover{background:#fff;color:#f27ab4}
+footer{text-align:center;color:#fff;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;padding:1.5rem 1rem calc(1.5rem + env(safe-area-inset-bottom,0px))}
 
-        /* Page masquée tant que Tailwind + la police ne sont pas prêts, puis fondu doux.
-           Les animations démarrent seulement à ce moment-là, donc elles sont fluides. */
-        .js:not(.ready) body { opacity: 0; }
-        .js.ready body { opacity: 1; transition: opacity 0.35s ease-out; }
-        .js:not(.ready) * { animation-play-state: paused !important; }
-
-        a:focus-visible, button:focus-visible {
-            outline: 3px solid #FA378F;
-            outline-offset: 3px;
-            border-radius: 4px;
-        }
-
-        .nav-link {
-            transition: color 0.2s ease-in-out;
-        }
-        .nav-link:hover {
-            color: #FA378F !important;
-        }
-
-        .contact-title {
-            font-family: 'AchilleusScript', cursive, sans-serif;
-            font-size: clamp(3.2rem, 16vw, 7.5rem);
-            line-height: 1.05;
-            color: #09090b;
-        }
-
-        @media (min-width: 768px) {
-            .contact-title {
-                font-size: clamp(3.5rem, 8.5vw, 7.5rem);
-            }
-        }
-
-        /* ---------- LA LIGNE ROSE ---------- */
-        .flow-line {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            overflow: visible;
-            pointer-events: none;
-            z-index: 0;
-            will-change: transform;
-            /* mouvement léger gérée par la carte graphique (très fluide) */
-            animation: sway 9s ease-in-out 2.8s infinite alternate;
-        }
-        .flow-line path {
-            fill: none;
-            stroke: #FA378F;
-            stroke-width: 5px;
-            stroke-linecap: round;
-            vector-effect: non-scaling-stroke;
-            /* la ligne se dessine toute seule à l'arrivée */
-            stroke-dasharray: 1;
-            stroke-dashoffset: 0;
-            animation: drawLine 2.4s cubic-bezier(0.55, 0, 0.25, 1) 0.2s backwards;
-        }
-        @media (min-width: 768px) {
-            .flow-line path { stroke-width: 7px; }
-        }
-        @keyframes drawLine {
-            from { stroke-dashoffset: 1; }
-        }
-        @keyframes sway {
-            from { transform: translate3d(0, -10px, 0); }
-            to   { transform: translate3d(0, 14px, 0); }
-        }
-
-        .content-layer { position: relative; z-index: 1; }
-
-        /* Léger halo jaune là où la ligne passe derrière le texte */
-        .halo {
-            text-shadow:
-                0 0 8px #ECF244, 0 0 8px #ECF244,
-                0 0 16px #ECF244, 0 0 16px #ECF244;
-        }
-
-        /* Le titre arrive en deux temps, un mot après l'autre */
-        .word {
-            display: inline-block;
-            white-space: nowrap;
-            animation: wordIn 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
-        }
-        @keyframes wordIn {
-            from { opacity: 0; transform: translate3d(0, 40px, 0); }
-            to   { opacity: 1; transform: none; }
-        }
-
-        /* Apparition douce */
-        .fade-up {
-            opacity: 0;
-            transform: translate3d(0, 16px, 0);
-            animation: fadeUp 0.7s ease-out forwards;
-        }
-        .fade-up.d2 { animation-delay: 0.8s; }
-        @keyframes fadeUp {
-            to { opacity: 1; transform: translate3d(0, 0, 0); }
-        }
-
-        /* Soulignement rose qui se dessine au survol / au tap */
-        .contact-link {
-            background-image: linear-gradient(#FA378F, #FA378F);
-            background-repeat: no-repeat;
-            background-position: 0 100%;
-            background-size: 0% 3px;
-            transition: background-size 0.3s ease, color 0.2s ease;
-            padding-bottom: 2px;
-            overflow-wrap: anywhere;
-        }
-        .contact-link:hover,
-        .contact-link:active {
-            color: #FA378F;
-            background-size: 100% 3px;
-        }
-
-        .copy-btn {
-            transition: background-color 0.2s ease, color 0.2s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-        .copy-btn:hover { transform: scale(1.06); }
-        .copy-btn:active { transform: scale(0.94); }
-        .copy-btn.is-done {
-            background-color: #FA378F;
-            color: #09090b;
-            transform: scale(1.06);
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .fade-up { animation: none; opacity: 1; transform: none; }
-            .word, .flow-line, .flow-line path { animation: none; }
-        }
-
-        footer {
-            padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
-        }
-    </style>
+@media(max-width:800px){
+ header{position:static;padding-left:.75rem;padding-right:.75rem;font-size:9px}
+ nav.menu{gap:.75rem;margin:0}
+ .hero{grid-template-columns:minmax(0,1fr);gap:2.5rem}
+ .shelf,.shelf.two{grid-template-columns:minmax(0,1fr)}
+ .product{width:min(100%,420px);margin:auto}
+ .star{grid-template-columns:minmax(0,1fr)}
+ .burst{width:125px;font-size:.9rem;right:0}
+}
+@media(prefers-reduced-motion:reduce){.pack{transition:none}}
+.col h2{margin:1.5rem 0 .8rem;font-size:2.2rem}
+.col .shelf{gap:1.25rem}
+.pages{margin-top:2.5rem}
+@media(min-width:801px){
+ main{padding-top:1.25rem}
+ .star{padding-top:2.25rem}
+}
+.col .shelf.two{grid-template-columns:minmax(0,1fr)}
+.col .shelf.two .product{width:100%}
+.suite{margin-top:3rem}
+body{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+main{flex:1;width:100%;max-width:560px;display:flex;flex-direction:column;justify-content:center}
+.card{position:relative;margin-top:2rem}
+.contact{text-align:center}
+.contact dt{font-weight:800;text-transform:uppercase;margin-top:1rem}
+.contact dd a{color:#27272a;font-weight:700;font-size:1.05rem;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+.contact dd a:hover{color:#f27ab4}
+.contact button{margin-top:.8rem;border:0;border-radius:99px;background:#f27ab4;color:#fff;padding:.7rem 1.3rem;font:800 12px Helvetica,Arial,sans-serif;text-transform:uppercase;cursor:pointer}
+.contact button:hover{background:#000}
+.contact .burst{width:135px;top:-3.5rem;right:-2.5rem;font-size:1rem}
+@media(max-width:800px){.contact .burst{width:100px;font-size:.75rem;top:-3rem;right:-.5rem}}
+</style>
 </head>
-<body class="flex flex-col justify-between min-h-screen">
+<body>
+<header>
+ <a class="brand" href="index.html"><img src="header1.gif" alt="Logo Agathe Rougette">Portfolio</a>
+ <nav class="menu"><a href="index.html">Home</a><a href="apropos.html">À propos</a></nav>
+ <a class="cta" href="mecontacter.html">Me contacter</a>
+</header>
 
-    <!-- Header Navigation : menu visible aussi sur mobile -->
-    <header class="w-full px-3 md:px-8 py-4 md:py-6 flex flex-wrap sm:flex-nowrap items-center justify-between gap-y-3 z-50 shrink-0">
-        <div class="flex items-center gap-2 md:gap-3 shrink-0">
-            <a href="index.html">
-                <img src="header1.gif" alt="Logo Agathe Rougette" class="h-7 md:h-9 w-auto object-contain" decoding="async">
-            </a>
-            <span class="font-bold text-[10px] md:text-sm tracking-widest uppercase">Portfolio</span>
-        </div>
-
-        <nav class="flex items-center space-x-3 md:space-x-10 text-[9px] md:text-xs font-bold tracking-widest uppercase shrink-0">
-            <a href="index.html" class="nav-link">Menu</a>
-            <a href="apropos.html" class="nav-link">À propos</a>
-        </nav>
-
-        <a href="mecontacter.html" class="bg-black text-[#FA378F] text-[9px] md:text-xs font-bold uppercase tracking-wider px-3 md:px-6 py-2 md:py-3 rounded-full shadow-lg hover:bg-[#CC1F6D] hover:text-white transition-colors inline-block text-center shrink-0">
-            Me contacter
-        </a>
-    </header>
-
-    <!-- Main Content : diagonale (titre en haut à droite / coordonnées en bas à gauche) -->
-    <main class="relative flex-1 w-full px-5 md:px-14 py-10 md:py-20 flex flex-col justify-between gap-16">
-
-        <!-- Ligne rose qui traverse la page, derrière le contenu -->
-        <svg class="flow-line" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true">
-            <path pathLength="1" d="M-20 330 C 120 460, 260 500, 420 380 S 640 60, 780 230 S 940 520, 1030 90"/>
-        </svg>
-
-        <!-- Grand Titre stylisé en haut à droite -->
-        <div class="content-layer w-full flex justify-end mt-2 md:mt-10">
-            <h1 class="contact-title text-right" id="contact-title">Me contacter</h1>
-        </div>
-
-        <!-- Coordonnées en bas à gauche -->
-        <div class="content-layer fade-up d2 w-full flex justify-start mb-4 md:mb-16">
-            <div class="halo space-y-4 md:space-y-3 text-[15px] md:text-lg font-bold tracking-tight text-[#09090b] max-w-full">
-
-                <div>
-                    <p class="flex flex-wrap items-center gap-x-2 gap-y-2">
-                        <span>email :</span>
-                        <a href="mailto:rougette.agathe9@gmail.com" class="contact-link">rougette.agathe9@gmail.com</a>
-                    </p>
-                    <button type="button" id="copy-email" class="copy-btn mt-2 bg-black text-[#ECF244] text-[10px] md:text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded-full hover:bg-[#CC1F6D] hover:text-white">
-                        Copier l'adresse
-                    </button>
-                </div>
-
-                <p class="flex flex-wrap items-center gap-x-2">
-                    <span>linkedin :</span>
-                    <a href="https://www.linkedin.com/in/agathe-rougette-902255385" target="_blank" rel="noopener noreferrer" class="contact-link underline decoration-2 underline-offset-4">lien ↗</a>
-                </p>
-
-            </div>
-        </div>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="w-full pt-6 px-4 text-center text-[10px] md:text-xs font-bold uppercase tracking-widest text-zinc-600 border-t border-black/10 shrink-0">
-        © Agathe Rougette — Tous droits réservés
-    </footer>
-
-    <script>
-        /* Affiche la page (et lance les animations) seulement quand la police et la mise en page sont prêtes */
-        (function () {
-            const root = document.documentElement;
-            const show = () => requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('ready')));
-            const pageLoaded = new Promise(r => {
-                if (document.readyState === 'complete') r(); else window.addEventListener('load', r);
-            });
-            const fontLoaded = (document.fonts && document.fonts.load)
-                ? document.fonts.load('1em AchilleusScript').catch(() => {})
-                : Promise.resolve();
-            const timeout = new Promise(r => setTimeout(r, 2500)); // sécurité : on n'attend jamais plus de 2,5 s
-            Promise.race([Promise.all([pageLoaded, fontLoaded]), timeout]).then(show);
-        })();
-
-        document.addEventListener('DOMContentLoaded', () => {
-            /* Titre : chaque mot arrive l'un après l'autre (la police reste intacte) */
-            const title = document.getElementById('contact-title');
-            if (title) {
-                const text = title.textContent.trim();
-                title.setAttribute('aria-label', text);
-                title.textContent = '';
-                text.split(' ').forEach((w, i, arr) => {
-                    const span = document.createElement('span');
-                    span.className = 'word';
-                    span.setAttribute('aria-hidden', 'true');
-                    span.textContent = w;
-                    span.style.animationDelay = (0.4 + i * 0.2) + 's';
-                    title.appendChild(span);
-                    if (i < arr.length - 1) title.appendChild(document.createTextNode(' '));
-                });
-            }
-
-            /* Bouton "Copier l'adresse" */
-            const btn = document.getElementById('copy-email');
-            const email = 'rougette.agathe9@gmail.com';
-            if (!btn) return;
-
-            const done = () => {
-                btn.textContent = 'Copié ✓';
-                btn.classList.add('is-done');
-                setTimeout(() => {
-                    btn.textContent = "Copier l'adresse";
-                    btn.classList.remove('is-done');
-                }, 1800);
-            };
-
-            btn.addEventListener('click', async () => {
-                try {
-                    await navigator.clipboard.writeText(email);
-                    done();
-                } catch (err) {
-                    // Solution de secours pour les navigateurs sans accès au presse-papiers
-                    const t = document.createElement('textarea');
-                    t.value = email;
-                    t.style.position = 'fixed';
-                    t.style.opacity = '0';
-                    document.body.appendChild(t);
-                    t.select();
-                    try { document.execCommand('copy'); done(); } catch (e) {}
-                    document.body.removeChild(t);
-                }
-            });
-        });
-    </script>
-
+<main>
+ <div class="card contact">
+  <div class="burst">Dispo<br>en rayon</div>
+  <section class="ticket">
+   <h1 class="title">Me contacter</h1>
+   <div class="sub">Agathe Rougette</div>
+   <div class="barcode" aria-hidden="true"></div>
+   <div class="rule"></div>
+   <dl>
+    <dt>Email</dt>
+    <dd><a href="mailto:rougette.agathe9@gmail.com">rougette.agathe9@gmail.com</a><br><button type="button" id="copy">Copier l’adresse</button></dd>
+    <dt>LinkedIn</dt>
+    <dd><a href="https://www.linkedin.com/in/agathe-rougette-902255385" target="_blank" rel="noopener noreferrer">Voir mon profil ↗</a></dd>
+   </dl>
+   <div class="rule"></div>
+   <div class="total"><span>TOTAL :</span><span>0,00 €</span></div>
+  </section>
+ </div>
+</main>
+<footer>© Agathe Rougette — Tous droits réservés</footer>
+<script>
+const btn=document.getElementById('copy');
+btn.addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText('rougette.agathe9@gmail.com');btn.textContent='Copié ✓'}
+ catch(e){btn.textContent='Copie impossible'}
+ setTimeout(()=>btn.textContent='Copier l’adresse',1800);
+});
+</script>
 </body>
 </html>
