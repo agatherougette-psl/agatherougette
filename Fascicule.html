@@ -1,363 +1,131 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Fascicule — Agathe Rougette</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Fascicule — Agathe Rougette</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{background:#f27ab4;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Helvetica,Arial,sans-serif;color:#09090b;line-height:1.5;overflow-x:hidden}
+h1,h2,p,dl,dd,figure{margin:0}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:auto}
+a:focus-visible{outline:3px solid #ECF244;outline-offset:3px}
 
-    <!-- Active le mode "chargement en douceur" dès le tout début -->
-    <script>document.documentElement.classList.add('js');</script>
+header{position:sticky;top:0;z-index:20;background:#f27ab4;border-bottom:4px solid #fff;box-shadow:0 3px 8px rgba(255,255,255,.25);display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between;padding:calc(.8rem + env(safe-area-inset-top,0px)) 2rem .8rem;color:#fff;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.brand{display:flex;align-items:center;gap:.75rem}
+.brand img{height:2.25rem;width:auto}
+nav.menu{display:flex;gap:2.5rem;margin-left:auto;margin-right:1rem}
+nav.menu a:hover{color:#000}
+.cta{background:#fff;color:#f27ab4;border-radius:99px;padding:.7rem 1.4rem}
+.cta:hover{background:#000;color:#fff}
 
-    <!-- Connexion anticipée à Tailwind + chargement prioritaire de la police et du GIF -->
-    <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
-    <link rel="preload" href="Achilleus%20Script.otf" as="font" type="font/otf" crossorigin>
-    <link rel="preload" href="projet3.gif" as="image">
+main{max-width:1150px;margin:auto;padding:3rem 1.25rem}
+.hero{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:4rem;align-items:start}
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+/* ticket */
+.ticket{background:#fff;color:#f27ab4;padding:1.75rem 1.5rem 2rem;position:relative;margin-bottom:24px}
+.ticket::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 24' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 0H30L15 24Z'/%3E%3C/svg%3E") 0 0/calc(100% / 12) 100% repeat-x}
+.title{font-family:"HelveticaNeue-CondensedBold","Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:clamp(3.2rem,8vw,5.4rem);line-height:.9;letter-spacing:-.02em;text-transform:uppercase;text-align:center}
+.sub{text-align:center;font-style:italic;font-weight:300;font-size:1.15rem;margin:.5rem 0}
+.barcode{height:48px;width:65%;margin:.75rem auto;background:repeating-linear-gradient(90deg,#f27ab4 0 5px,transparent 5px 8px,#f27ab4 8px 10px,transparent 10px 15px,#f27ab4 15px 24px,transparent 24px 27px)}
+.rule{border-top:2px dashed #f27ab4;margin:1rem 0}
+.desc p{color:#27272a;font-weight:600;font-size:1.05rem}
+.desc dt{font-weight:800;text-transform:uppercase;margin-top:1.1rem}
+.desc dd{color:#3f3f46;font-size:.93rem}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:1.5rem}
 
-    <style>
-        @font-face {
-            font-family: 'AchilleusScript';
-            src: url('Achilleus Script.otf') format('opentype');
-            font-weight: normal;
-            font-style: normal;
-            font-display: block;
-        }
+/* visuel principal + étoile */
+.star{position:relative;padding-top:6rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;align-items:end}
+.burst{position:absolute;z-index:2;top:-.5rem;right:-.5rem;width:165px;aspect-ratio:1;display:grid;place-content:center;text-align:center;font-weight:900;font-size:1.15rem;line-height:1.05;text-transform:uppercase;color:#f27ab4;transform:rotate(-7deg)}
+.burst::before{content:"";position:absolute;inset:0;z-index:-1;background:#fff;clip-path:polygon(50% 0,59% 14%,75% 7%,77% 23%,93% 25%,86% 40%,100% 50%,86% 60%,93% 75%,77% 77%,75% 93%,59% 86%,50% 100%,41% 86%,25% 93%,23% 77%,7% 75%,14% 60%,0 50%,14% 40%,7% 25%,23% 23%,25% 7%,41% 14%)}
 
-        html {
-            -webkit-text-size-adjust: 100%;
-            background-color: #ffffff;
-        }
+/* rayons */
+h2{color:#fff;font-family:"HelveticaNeue-CondensedBold","Barlow Condensed","Arial Narrow",sans-serif;font-size:clamp(2.2rem,5vw,3.4rem);text-transform:uppercase;margin:4.5rem 0 1.5rem;line-height:1}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5rem 1.75rem;align-items:end}
+.shelf.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.product{display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.pack{background:#fff;padding:5px;border-radius:7px;box-shadow:0 8px 16px rgba(255,255,255,.25);transform:rotate(var(--r,0deg));transform-origin:50% 100%;transition:transform .35s}
+.pack img{border-radius:4px}
+.product:hover .pack{transform:none}
+figcaption{background:#fff;color:#f27ab4;display:flex;align-items:center;gap:.6rem;min-height:42px;padding:.3rem .7rem;font-size:11px;font-weight:800;text-transform:uppercase;box-shadow:0 3px 8px rgba(255,255,255,.25)}
+figcaption b{font-size:18px}
+figcaption span{flex:1}
 
-        body {
-            margin: 0;
-            padding: 0;
-            background-color: #ffffff;
-            color: #09090b;
-            font-family: sans-serif;
-            min-height: 100vh;
-            min-height: 100dvh;
-            overflow-x: hidden;
-        }
+.pages{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:5rem;font-size:12px;font-weight:700;text-transform:uppercase;color:#fff}
+.pages a{border:1px solid rgba(255,255,255,.6);border-radius:99px;padding:.8rem 1.3rem;background:rgba(255,255,255,.12)}
+.pages a:hover{background:#fff;color:#f27ab4}
+footer{text-align:center;color:#fff;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;padding:1.5rem 1rem calc(1.5rem + env(safe-area-inset-bottom,0px))}
 
-        /* ---------- Chargement en douceur ----------
-           La page reste invisible le temps que Tailwind, la police et le GIF
-           soient prêts, puis apparaît d'un seul bloc. Les animations (fil rose,
-           apparition du texte) ne démarrent qu'à ce moment-là. */
-        .js body {
-            opacity: 0;
-        }
-        .js.ready body {
-            opacity: 1;
-            transition: opacity 0.5s ease-out;
-        }
-
-        /* Petite barre rose pendant le chargement (CSS pur, ne dépend de rien) */
-        #loader {
-            position: fixed;
-            top: 0;
-            left: 0;
-            height: 3px;
-            width: 100%;
-            background: #FA378F;
-            transform-origin: left center;
-            transform: scaleX(0);
-            animation: loader 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-            z-index: 9999;
-            pointer-events: none;
-        }
-        .ready #loader {
-            opacity: 0;
-            transition: opacity 0.3s ease-out;
-        }
-        @keyframes loader {
-            to { transform: scaleX(0.85); }
-        }
-
-        /* Header avec son fond jaune conservé */
-        header {
-            background-color: #ECF244;
-            padding-top: env(safe-area-inset-top, 0px);
-        }
-
-        /* Liens du menu avec survol rose #FA378F */
-        .nav-link {
-            transition: color 0.2s ease-in-out;
-        }
-        .nav-link:hover {
-            color: #FA378F !important;
-        }
-
-        /* Titre de la page */
-        .page-title {
-            font-family: 'AchilleusScript', cursive, sans-serif;
-            font-size: clamp(3rem, 13vw, 6.5rem);
-            line-height: 1;
-            color: #09090b;
-        }
-
-        /* ---------- Texte de description ---------- */
-        .desc {
-            max-width: 46rem;
-            text-align: left;
-        }
-        .desc-lead {
-            font-size: clamp(1.05rem, 2.6vw, 1.3rem);
-            font-weight: 600;
-            line-height: 1.45;
-            color: #09090b;
-            text-wrap: pretty;
-            margin: 0 0 1.5rem;
-        }
-        .desc-list {
-            margin: 0;
-            display: grid;
-            gap: 1.1rem 2rem;
-            grid-template-columns: 1fr;
-        }
-        @media (min-width: 768px) {
-            .desc-list { grid-template-columns: 1fr 1fr; }
-        }
-        .desc-item {
-            border-left: 3px solid #FA378F;
-            padding-left: 0.9rem;
-        }
-        .desc-item dt {
-            font-size: 0.95rem;
-            font-weight: 800;
-            color: #09090b;
-            margin-bottom: 0.2rem;
-        }
-        .desc-item dd {
-            margin: 0;
-            font-size: 0.95rem;
-            line-height: 1.6;
-            color: #3f3f46;
-            text-wrap: pretty;
-        }
-
-        /* ---------- Animations : elles attendent que la page soit prête ---------- */
-        .js .draw-line,
-        .js .fade-up {
-            animation-play-state: paused;
-        }
-        .js.ready .draw-line,
-        .js.ready .fade-up {
-            animation-play-state: running;
-        }
-
-        /* Le fil rose se dessine à l'arrivée sur la page */
-        .draw-line {
-            stroke-dasharray: 1;
-            stroke-dashoffset: 1;
-            animation: draw 2.4s cubic-bezier(0.65, 0, 0.35, 1) 0.2s forwards;
-        }
-        .draw-line.delay {
-            animation-delay: 0.7s;
-        }
-        @keyframes draw {
-            to { stroke-dashoffset: 0; }
-        }
-
-        /* Apparition douce du contenu */
-        .fade-up {
-            opacity: 0;
-            transform: translateY(16px);
-            animation: fadeUp 0.7s ease-out var(--d, 0s) forwards;
-        }
-        @keyframes fadeUp {
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* ---------- GIF : zone réservée pour éviter les sauts de mise en page ---------- */
-        .gif-wrap {
-            background-color: #f4f4f5;
-            min-height: 45vh;
-        }
-        .gif-wrap.loaded {
-            background-color: transparent;
-            min-height: 0;
-        }
-        .gif-wrap img {
-            opacity: 0;
-            transition: opacity 0.5s ease-out;
-        }
-        .gif-wrap.loaded img {
-            opacity: 1;
-        }
-
-        /* Lien projet précédent / suivant */
-        .proj-link {
-            transition: color 0.2s ease-in-out, transform 0.2s ease-in-out;
-        }
-        .proj-link:hover {
-            color: #FA378F;
-        }
-        .proj-link.prev:hover { transform: translateX(-4px); }
-        .proj-link.next:hover { transform: translateX(4px); }
-
-        @media (prefers-reduced-motion: reduce) {
-            .js.ready body { transition: none; }
-            #loader { animation: none; }
-            .draw-line { animation: none; stroke-dashoffset: 0; }
-            .fade-up { animation: none; opacity: 1; transform: none; }
-            .gif-wrap img { transition: none; }
-        }
-
-        footer {
-            padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
-        }
-    </style>
+@media(max-width:800px){
+ header{position:static;padding-left:.75rem;padding-right:.75rem;font-size:9px}
+ nav.menu{gap:.75rem;margin:0}
+ .hero{grid-template-columns:minmax(0,1fr);gap:2.5rem}
+ .shelf,.shelf.two{grid-template-columns:minmax(0,1fr)}
+ .product{width:min(100%,420px);margin:auto}
+ .star{grid-template-columns:minmax(0,1fr)}
+ .burst{width:125px;font-size:.9rem;right:0}
+}
+@media(prefers-reduced-motion:reduce){.pack{transition:none}}
+.col h2{margin:1.5rem 0 .8rem;font-size:2.2rem}
+.col .shelf{gap:1.25rem}
+.pages{margin-top:2.5rem}
+@media(min-width:801px){
+ main{padding-top:1.25rem}
+ .star{padding-top:2.25rem}
+}
+.col .shelf.two{grid-template-columns:minmax(0,1fr)}
+.col .shelf.two .product{width:100%}
+.suite{margin-top:3rem}
+.solo{padding-top:2.5rem}
+.solo video{display:block;width:100%;height:auto;border-radius:4px}
+@media(min-width:801px){.solo{position:sticky;top:90px}
+ .solo video{max-height:calc(100vh - 230px);object-fit:contain}}
+</style>
 </head>
-<body class="flex flex-col justify-between min-h-screen">
+<body>
+<header>
+ <a class="brand" href="index.html"><img src="header1.gif" alt="Logo Agathe Rougette">Portfolio</a>
+ <nav class="menu"><a href="index.html">Home</a><a href="apropos.html">À propos</a></nav>
+ <a class="cta" href="mecontacter.html">Me contacter</a>
+</header>
 
-    <div id="loader" aria-hidden="true"></div>
+<main>
+ <div class="hero">
+  <section class="ticket desc">
+   <h1 class="title">Fascicule</h1>
+   <div class="sub">Indesign</div>
+   <div class="barcode" aria-hidden="true"></div>
+   <div class="rule"></div>
+   <p>Un fascicule entièrement conçu sur Adobe InDesign : de l’idée à la mise en page finale, tout est de ma main.</p>
+   <dl>
+    <dt>Conception</dt>
+    <dd>Définition de la structure et du fil conducteur du document, pensés comme un ensemble cohérent du début à la fin.</dd>
+    <dt>Rédaction</dt>
+    <dd>Tous les textes ont été écrits par mes soins, avec un ton et une longueur adaptés à chaque page.</dd>
+    <dt>Mise en page</dt>
+    <dd>Construction sur Adobe InDesign : grille, hiérarchie typographique, équilibre entre textes et visuels, et pagination.</dd>
+    <dt>Livrable</dt>
+    <dd>Un fascicule finalisé, présenté ici en animation.</dd>
+   </dl>
+   <div class="rule"></div>
+   <div class="total"><span>TOTAL :</span><span>0,00 €</span></div>
+  </section>
 
-    <!-- Header Navigation (fond jaune #ECF244), menu visible aussi sur mobile -->
-    <header class="w-full px-3 md:px-8 py-4 md:py-5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-y-3 z-50 shadow-sm shrink-0 sticky top-0">
-        <div class="flex items-center gap-2 md:gap-3 shrink-0">
-            <a href="index.html">
-                <img src="header1.gif" alt="Logo Agathe Rougette" class="h-7 md:h-9 w-auto object-contain" fetchpriority="high" decoding="async">
-            </a>
-            <span class="font-bold text-[10px] md:text-sm tracking-widest uppercase">Portfolio</span>
-        </div>
+  <div class="solo">
+   <div class="burst">À<br>feuilleter</div>
+   <figure class="product"><div class="pack"><video src="projet3.mp4" poster="projet3-poster.webp" autoplay muted loop playsinline aria-label="Maquette du fascicule InDesign en animation"></video></div><figcaption><b>01</b><span>Le fascicule</span>0,00 €</figcaption></figure>
+  </div>
+ </div>
 
-        <nav class="flex items-center space-x-3 md:space-x-10 text-[9px] md:text-xs font-bold tracking-widest uppercase shrink-0">
-            <a href="index.html" class="nav-link">Menu</a>
-            <a href="apropos.html" class="nav-link">À propos</a>
-        </nav>
-
-        <a href="mecontacter.html" class="bg-black text-[#FA378F] text-[9px] md:text-xs font-bold uppercase tracking-wider px-3 md:px-6 py-2 md:py-3 rounded-full shadow-lg hover:bg-[#CC1F6D] hover:text-white transition-colors inline-block text-center shrink-0">
-            Me contacter
-        </a>
-    </header>
-
-    <!-- Main Content -->
-    <main class="flex-1 w-full relative overflow-hidden px-5 md:px-10 pt-8 md:pt-12 pb-32 md:pb-56">
-
-        <!-- Fil rose Mobile (format vertical) -->
-        <svg class="absolute inset-0 w-full h-full pointer-events-none z-0 md:hidden" preserveAspectRatio="none" viewBox="0 0 400 700" aria-hidden="true">
-            <path class="draw-line" pathLength="1" d="M 0,160 C 120,140 280,220 400,190"
-                  fill="none" stroke="#FA378F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-            <path class="draw-line delay" pathLength="1" d="M 0,520 C 140,610 260,580 400,460"
-                  fill="none" stroke="#FA378F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-
-        <!-- Fil rose Desktop : grande boucle sous l'image -->
-        <svg class="absolute inset-0 w-full h-full pointer-events-none z-0 hidden md:block" preserveAspectRatio="none" viewBox="0 0 1200 1000" aria-hidden="true">
-            <path class="draw-line" pathLength="1" d="M 0,760 Q 200,850 400,700 T 800,700 T 1200,380"
-                  fill="none" stroke="#FA378F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-
-        <div class="relative z-10 w-full max-w-[900px] mx-auto">
-
-            <!-- Titre -->
-            <div class="fade-up text-center md:text-left mb-6 md:mb-8" style="--d:0.1s">
-                <span class="block text-[10px] md:text-xs font-extrabold uppercase tracking-widest text-zinc-700 mb-1">Indesign</span>
-                <h1 class="page-title">fascicule</h1>
-            </div>
-
-            <!-- Texte de description -->
-            <section class="desc mb-8 md:mb-12" aria-label="Présentation du projet">
-                <p class="desc-lead fade-up" style="--d:0.2s">
-                    Un fascicule entièrement conçu sur Adobe InDesign : de l’idée à la mise en page finale, tout est de ma main.
-                </p>
-
-                <dl class="desc-list">
-                    <div class="desc-item fade-up" style="--d:0.28s">
-                        <dt>Conception</dt>
-                        <dd>Définition de la structure et du fil conducteur du document, pensés comme un ensemble cohérent du début à la fin.</dd>
-                    </div>
-                    <div class="desc-item fade-up" style="--d:0.36s">
-                        <dt>Rédaction</dt>
-                        <dd>Tous les textes ont été écrits par mes soins, avec un ton et une longueur adaptés à chaque page.</dd>
-                    </div>
-                    <div class="desc-item fade-up" style="--d:0.44s">
-                        <dt>Mise en page</dt>
-                        <dd>Construction sur Adobe InDesign : grille, hiérarchie typographique, équilibre entre textes et visuels, et pagination.</dd>
-                    </div>
-                    <div class="desc-item fade-up" style="--d:0.52s">
-                        <dt>Livrable</dt>
-                        <dd>Un fascicule finalisé, présenté ici en animation.</dd>
-                    </div>
-                </dl>
-            </section>
-
-            <!-- Grande Image Centrale (Fascicule GIF animé en boucle automatique) -->
-            <div id="gif-wrap" class="gif-wrap fade-up w-full" style="--d:0.6s">
-                <img id="fascicule-gif" src="projet3.mp4" alt="Maquette Fascicule InDesign" loading="eager" decoding="async" class="w-full h-auto object-cover shadow-lg">
-            </div>
-
-            <!-- Navigation entre projets -->
-            <nav class="mt-8 md:mt-12 flex items-center justify-between gap-4 text-[10px] md:text-xs font-bold uppercase tracking-widest" aria-label="Projets">
-                <a href="DA, Shoot, Retouches.html" class="proj-link prev bg-white/80 backdrop-blur-sm px-3 py-2 rounded-full">← DA, Shoot, Retouches</a>
-                <a href="Brief de marque Agatha.html" class="proj-link next bg-white/80 backdrop-blur-sm px-3 py-2 rounded-full">Brief Agatha →</a>
-            </nav>
-
-        </div>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="w-full pt-6 px-4 text-center text-[10px] md:text-xs font-bold uppercase tracking-widest text-zinc-400 border-t border-zinc-100 shrink-0 bg-white z-20">
-        © Agathe Rougette — Tous droits réservés
-    </footer>
-
-    <script>
-        (function () {
-            const root = document.documentElement;
-            const gifWrap = document.getElementById('gif-wrap');
-            const gif = document.getElementById('fascicule-gif');
-
-            /* Le GIF apparaît en fondu dès qu'il est chargé (sans le recharger) */
-            function gifLoaded() { gifWrap.classList.add('loaded'); }
-            if (gif.complete && gif.naturalWidth) gifLoaded();
-            else {
-                gif.addEventListener('load', gifLoaded);
-                gif.addEventListener('error', gifLoaded);
-            }
-
-            /* Attend la police et les images (le GIF compris) */
-            function waitForAssets() {
-                const fontReady = (document.fonts && document.fonts.load)
-                    ? document.fonts.load('1em AchilleusScript').catch(function () {})
-                    : Promise.resolve();
-
-                const imgsReady = Array.prototype.map.call(document.images, function (img) {
-                    if (img.decode) return img.decode().catch(function () {});
-                    return new Promise(function (res) {
-                        if (img.complete) return res();
-                        img.addEventListener('load', res);
-                        img.addEventListener('error', res);
-                    });
-                });
-
-                return Promise.all([fontReady].concat(imgsReady));
-            }
-
-            let started = false;
-            function showPage() {
-                if (started) return;
-                started = true;
-                requestAnimationFrame(function () {
-                    root.classList.add('ready');   // lance l'affichage + les animations
-                });
-            }
-
-            /* Sécurité : si le GIF est lent, on affiche quand même après 3,5 s
-               (la zone grise réservée évite tout saut quand il arrive) */
-            const safety = new Promise(function (res) { setTimeout(res, 3500); });
-            const domReady = (document.readyState === 'complete')
-                ? Promise.resolve()
-                : new Promise(function (res) { window.addEventListener('load', res); });
-
-            Promise.race([
-                Promise.all([waitForAssets(), domReady]),
-                safety
-            ]).then(showPage);
-        })();
-    </script>
-
+ <nav class="pages" aria-label="Projets">
+  <a href="DA, Shoot, Retouches.html">← DA, Shoot, Retouches</a>
+  <a href="index.html">Tous les projets</a>
+  <a href="Brief de marque Agatha.html">Brief Agatha →</a>
+ </nav>
+</main>
+<footer>© Agathe Rougette — Tous droits réservés</footer>
 </body>
 </html>
