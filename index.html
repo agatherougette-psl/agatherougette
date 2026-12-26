@@ -194,25 +194,11 @@
             align-items: center;
             justify-content: center;
         }
-        .shelf-caption {
-            width: min(88vw, 560px);
-            display: flex;
-            justify-content: space-between;
-            margin: 0.5rem 0 0;
-            padding-bottom: 0.4rem;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.7);
-            color: #fff;
-            font-size: 10px;
-            font-weight: 800;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-        }
 
         @media (min-width: 768px) {
             :root { --header-h: 4.5rem; }
             .site-header { height: var(--header-h); padding-top: 0; padding-bottom: 0; }
             .receipt img { max-height: min(44vh, 480px); }
-            .shelf-caption { font-size: 11px; }
         }
         @media (min-width: 1100px) {
             .layout {
@@ -232,8 +218,19 @@
             .right {
                 padding: 0 clamp(1rem, 3vw, 3rem) 0 clamp(0.5rem, 2vw, 2rem);
             }
-            .shelf-caption { width: min(100%, 600px); }
-            .filters-bar { margin-top: 2.25rem; }
+            .right .filters-bar { margin-top: 1.75rem; }
+            /* menu du bas sur une seule ligne, quelle que soit la largeur de la colonne */
+            .right .filters-bar {
+                flex-wrap: nowrap;
+                white-space: nowrap;
+                gap: 0.25rem;
+                padding: 0.6rem 0.9rem;
+                font-size: clamp(9px, 0.75vw, 12px);
+            }
+            .right .filter-link { padding: 0.375rem 0.5rem; }
+            .right .filter-all { padding: 0.375rem 0.9rem; }
+            /* Home / À propos se rangent à côté du bouton pour ne pas passer sous le ticket */
+            .main-nav { margin-left: auto; margin-right: 2rem; }
         }
 
         .stage-3d {
@@ -545,7 +542,6 @@
         @media (max-height: 740px) {
             .site-header { padding-top: 0.6rem; padding-bottom: 0.6rem; }
             .shelf-3d { min-height: calc(var(--card-h) + 16px); }
-            .shelf-caption { display: none; }
         }
         @media (max-height: 740px) and (min-width: 768px) {
             :root { --header-h: 3.8rem; }
@@ -601,8 +597,6 @@
         </div>
 
         <div class="right">
-
-        <p class="shelf-caption"><span>Sélection de projets</span><span>04</span></p>
 
         <!-- Stage 3D -->
         <div class="stage-3d">
