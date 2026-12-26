@@ -69,6 +69,17 @@ footer{text-align:center;color:#fff;font-size:11px;font-weight:700;text-transfor
  .burst{width:125px;font-size:.9rem;right:0}
 }
 @media(prefers-reduced-motion:reduce){.pack{transition:none}}
+.col h2{margin:1.5rem 0 .8rem;font-size:2.2rem}
+.col .shelf{gap:1.25rem}
+.pages{margin-top:2.5rem}
+@media(min-width:801px){
+ main{padding-top:1.25rem}
+ .star{padding-top:2.25rem}
+ .star .pack img{height:min(400px,46vh);min-height:220px;object-fit:contain}
+}
+.col .shelf.two{grid-template-columns:minmax(0,1fr)}
+.col .shelf.two .product{width:100%}
+.suite{margin-top:3rem}
 </style>
 </head>
 <body>
@@ -100,17 +111,22 @@ footer{text-align:center;color:#fff;font-size:11px;font-weight:700;text-transfor
    <div class="total"><span>TOTAL :</span><span>0,00 €</span></div>
   </section>
 
+  <div class="col">
   <div class="star">
    <div class="burst">Les<br>essentiels</div>
 <figure class="product"><div class="pack" style="--r:-2deg"><img src="projet2.png" alt="Portrait sur fond bleu, maquillage"></div><figcaption><b>01</b><span>Portrait bleu</span>0,00 €</figcaption></figure>
 <figure class="product"><div class="pack" style="--r:2deg"><img src="retouchevisage.png" alt="Portrait sur fond orange, grimace"></div><figcaption><b>02</b><span>Portrait orange</span>0,00 €</figcaption></figure>
   </div>
+
+ <h2>Aussi en rayon ↓</h2>
+ <div class="shelf two">
+<figure class="product"><div class="pack" style="--r:1.5deg"><img src="retouchebasket.png" alt="Sneakers Nike 90"></div><figcaption><b>03</b><span>Les sneakers</span>0,00 €</figcaption></figure>
+ </div>
+  </div>
  </div>
 
- <h2>Aussi en rayon</h2>
- <div class="shelf">
-<figure class="product"><div class="pack" style="--r:-1.5deg"><img src="retoucheparfum.png" alt="Parfum Chanel Chance"></div><figcaption><b>03</b><span>Le parfum</span>0,00 €</figcaption></figure>
-<figure class="product"><div class="pack" style="--r:1.5deg"><img src="retouchebasket.png" alt="Sneakers Nike 90"></div><figcaption><b>04</b><span>Les sneakers</span>0,00 €</figcaption></figure>
+ <div class="shelf two suite">
+<figure class="product"><div class="pack" style="--r:-1.5deg"><img src="retoucheparfum.png" alt="Parfum Chanel Chance"></div><figcaption><b>04</b><span>Le parfum</span>0,00 €</figcaption></figure>
 <figure class="product"><div class="pack" style="--r:-1deg"><img src="retouchevisage2.png" alt="Portrait en veste en cuir sur fond noir"></div><figcaption><b>05</b><span>Portrait cuir</span>0,00 €</figcaption></figure>
  </div>
 
