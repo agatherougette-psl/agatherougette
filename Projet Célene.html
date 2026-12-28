@@ -3,17 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Projet Célene — Agathe Rougette</title>
+<title>Zalando Mail Club — Agathe Rougette</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
 html{background:#f27ab4;-webkit-text-size-adjust:100%}
 body{margin:0;font-family:Helvetica,Arial,sans-serif;color:#09090b;line-height:1.5;overflow-x:hidden}
-h1,h2,p,dl,dd,figure{margin:0}
+h1,h2,h3,p,dl,dd,figure{margin:0}
 a{color:inherit;text-decoration:none}
-img{display:block;width:100%;height:auto}
-a:focus-visible{outline:3px solid #ECF244;outline-offset:3px}
-
+img,video{display:block;width:100%;height:auto}
+a:focus-visible,.pdf:focus-visible{outline:3px solid #ECF244;outline-offset:3px}
 header{position:sticky;top:0;z-index:20;background:#f27ab4;border-bottom:4px solid #fff;box-shadow:0 3px 8px rgba(255,255,255,.25);display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between;padding:calc(.8rem + env(safe-area-inset-top,0px)) 2rem .8rem;color:#fff;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
 .brand{display:flex;align-items:center;gap:.75rem}
 .brand img{height:2.25rem;width:auto}
@@ -21,65 +20,55 @@ nav.menu{display:flex;gap:2.5rem;margin-left:auto;margin-right:1rem}
 nav.menu a:hover{color:#000}
 .cta{background:#fff;color:#f27ab4;border-radius:99px;padding:.7rem 1.4rem}
 .cta:hover{background:#000;color:#fff}
-
-main{max-width:1150px;margin:auto;padding:3rem 1.25rem}
+main{max-width:1150px;margin:auto;padding:1.25rem 1.25rem 3rem}
 .hero{display:grid;grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:4rem;align-items:start}
-
-/* ticket */
 .ticket{background:#fff;color:#f27ab4;padding:1.75rem 1.5rem 2rem;position:relative;margin-bottom:24px}
 .ticket::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 24' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 0H30L15 24Z'/%3E%3C/svg%3E") 0 0/calc(100% / 12) 100% repeat-x}
-.title{font-family:"HelveticaNeue-CondensedBold","Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;font-size:clamp(3.2rem,8vw,5.4rem);line-height:.9;letter-spacing:-.02em;text-transform:uppercase;text-align:center}
+.title,h2,h3{font-family:"HelveticaNeue-CondensedBold","Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;text-transform:uppercase}
+.title{font-size:clamp(2.8rem,11vw,4.4rem);line-height:.9;letter-spacing:-.02em;text-align:center}
 .sub{text-align:center;font-style:italic;font-weight:300;font-size:1.15rem;margin:.5rem 0}
 .barcode{height:48px;width:65%;margin:.75rem auto;background:repeating-linear-gradient(90deg,#f27ab4 0 5px,transparent 5px 8px,#f27ab4 8px 10px,transparent 10px 15px,#f27ab4 15px 24px,transparent 24px 27px)}
 .rule{border-top:2px dashed #f27ab4;margin:1rem 0}
-.desc p{color:#27272a;font-weight:600;font-size:1.05rem}
-.desc dt{font-weight:800;text-transform:uppercase;margin-top:1.1rem}
+.desc p{color:#3f3f46;font-size:.93rem;margin-top:.7rem}
+.desc dt{font-weight:800;text-transform:uppercase}
 .desc dd{color:#3f3f46;font-size:.93rem}
+.desc .lead{color:#27272a;font-weight:600;font-size:1.05rem}
 .total{display:flex;justify-content:space-between;font-weight:800;font-size:1.5rem}
-
-/* visuel principal + étoile */
-.star{position:relative;padding-top:6rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;align-items:end}
-.burst{position:absolute;z-index:2;top:-.5rem;right:-.5rem;width:165px;aspect-ratio:1;display:grid;place-content:center;text-align:center;font-weight:900;font-size:1.15rem;line-height:1.05;text-transform:uppercase;color:#f27ab4;transform:rotate(-7deg)}
-.burst::before{content:"";position:absolute;inset:0;z-index:-1;background:#fff;clip-path:polygon(50% 0,59% 14%,75% 7%,77% 23%,93% 25%,86% 40%,100% 50%,86% 60%,93% 75%,77% 77%,75% 93%,59% 86%,50% 100%,41% 86%,25% 93%,23% 77%,7% 75%,14% 60%,0 50%,14% 40%,7% 25%,23% 23%,25% 7%,41% 14%)}
-
-/* rayons */
-h2{color:#fff;font-family:"HelveticaNeue-CondensedBold","Barlow Condensed","Arial Narrow",sans-serif;font-size:clamp(2.2rem,5vw,3.4rem);text-transform:uppercase;margin:4.5rem 0 1.5rem;line-height:1}
-.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5rem 1.75rem;align-items:end}
-.shelf.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.product{display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+h2{color:#fff;font-size:clamp(2.2rem,5vw,3.4rem);line-height:1;margin:4.5rem 0 1.5rem}
+h3{color:#fff;font-size:1.8rem;margin:2.5rem 0 1rem}
+.col h2{margin:0 0 1rem;font-size:2.2rem}
+.col{display:grid;gap:2rem;min-width:0}
+.col h2{margin-bottom:-.75rem}
+.product{display:flex;flex-direction:column;min-width:0}
 .pack{background:#fff;padding:5px;border-radius:7px;box-shadow:0 8px 16px rgba(255,255,255,.25);transform:rotate(var(--r,0deg));transform-origin:50% 100%;transition:transform .35s}
-.pack img{border-radius:4px}
+.pack img,.pack video{border-radius:4px}
 .product:hover .pack{transform:none}
 figcaption{background:#fff;color:#f27ab4;display:flex;align-items:center;gap:.6rem;min-height:42px;padding:.3rem .7rem;font-size:11px;font-weight:800;text-transform:uppercase;box-shadow:0 3px 8px rgba(255,255,255,.25)}
 figcaption b{font-size:18px}
 figcaption span{flex:1}
-
-.pages{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:5rem;font-size:12px;font-weight:700;text-transform:uppercase;color:#fff}
+.pdf{display:flex;gap:6px;overflow-x:auto;height:250px;scroll-snap-type:x mandatory}
+.pdf canvas{height:100%;width:auto;flex:none;scroll-snap-align:start;border:1px solid #f9c6de}
+.pdf>a{margin:auto;color:#f27ab4;font-weight:800}
+.open{display:block;text-align:right;color:#f27ab4;font-size:11px;font-weight:800;text-transform:uppercase;padding:.4rem .4rem 0;text-decoration:underline}
+.logo{width:min(100%,300px);margin:auto}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,360px));justify-content:center;align-items:end;gap:2.5rem}
+.posts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.25rem;align-items:end;margin-top:2.5rem}
+.posts figcaption{gap:.3rem;padding:.3rem .5rem}
+.solo{width:min(100%,360px);margin:auto}
+.wide{max-width:800px;margin:auto}
+.pages{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;margin-top:3rem;font-size:12px;font-weight:700;text-transform:uppercase;color:#fff}
 .pages a{border:1px solid rgba(255,255,255,.6);border-radius:99px;padding:.8rem 1.3rem;background:rgba(255,255,255,.12)}
 .pages a:hover{background:#fff;color:#f27ab4}
 footer{text-align:center;color:#fff;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;padding:1.5rem 1rem calc(1.5rem + env(safe-area-inset-bottom,0px))}
-
 @media(max-width:800px){
  header{position:static;padding-left:.75rem;padding-right:.75rem;font-size:9px}
  nav.menu{gap:.75rem;margin:0}
+ main{padding-top:2rem}
  .hero{grid-template-columns:minmax(0,1fr);gap:2.5rem}
- .shelf,.shelf.two{grid-template-columns:minmax(0,1fr)}
- .product{width:min(100%,420px);margin:auto}
- .star{grid-template-columns:minmax(0,1fr)}
- .burst{width:125px;font-size:.9rem;right:0}
+ .duo{grid-template-columns:minmax(0,360px)}
+ .posts{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(prefers-reduced-motion:reduce){.pack{transition:none}}
-.col h2{margin:1.5rem 0 .8rem;font-size:2.2rem}
-.col .shelf{gap:1.25rem}
-.pages{margin-top:2.5rem}
-@media(min-width:801px){
- main{padding-top:1.25rem}
- .star{padding-top:2.25rem}
- .star .pack img{height:min(400px,46vh);min-height:220px;object-fit:contain}
-}
-.col .shelf.two{grid-template-columns:minmax(0,1fr)}
-.col .shelf.two .product{width:100%}
-.suite{margin-top:3rem}
 </style>
 </head>
 <body>
@@ -92,41 +81,57 @@ footer{text-align:center;color:#fff;font-size:11px;font-weight:700;text-transfor
 <main>
  <div class="hero">
   <section class="ticket desc">
-   <h1 class="title">Projet Célene</h1>
-   <div class="sub">Projet Personnel</div>
+   <h1 class="title">Zalando Mail Club</h1>
+   <div class="sub">Exercice Social Media</div>
    <div class="barcode" aria-hidden="true"></div>
    <div class="rule"></div>
-   <p>Maison Célene est un bar à cocktails fictif, conçu pour explorer la construction d’une identité de marque cohérente, du logotype aux contenus social media.</p>
    <dl>
-    <dt>Positionnement</dt>
-    <dd>Un bar confidentiel, entre élégance feutrée de speakeasy et nostalgie d’une maison de famille. Palette monochrome de beiges, logotype script, carte sur dentelle de papier gaufrée.</dd>
-    <dt>Stratégie de contenu</dt>
-    <dd>Un ton complice et décalé, avec des posts au format « conversation iMessage » qui incarnent le territoire de marque : <em>chez Célene, on ne regarde pas l’heure.</em></dd>
-    <dt>Livrables</dt>
-    <dd>Identité visuelle, carte, mockup photographique et premier dispositif Instagram.</dd>
+    <dt>Objectif de l’exercice</dt>
+    <dd>Imaginer le déploiement de la campagne Zalando « What Do I Wear? » sur les réseaux sociaux. L’objectif est de proposer une stratégie social-first en développant des idées de contenus adaptées aux différentes audiences et aux codes de chaque plateforme, puis de décliner la campagne en plusieurs publications.</dd>
    </dl>
+   <div class="rule"></div>
+   <p class="lead">Le courrier du cœur de la mode</p>
+   <p>Avant les messages instantanés, on confiait ses doutes dans une lettre. Zalando Mail Club fait revivre ce geste. Un anniversaire chez la belle-famille, un premier date, un entretien qui fait trembler : chacun écrit son dilemme, avec son budget, sa taille et ses petits détails qui changent tout. Zalando répond comme une amie styliste, avec un look découpé, collé et annoté à la main.</p>
+   <p>Sur les réseaux, chaque lettre devient une histoire : la story invite à écrire, le carrousel compose la tenue pièce par pièce, et le TikTok montre l’équipe en pleine « urgence tenue », jusqu’au grand soir.</p>
+   <p>Une réponse qu’on partage, qu’on enregistre et qu’on a envie de garder. Parce que « Je mets quoi ? » mérite mieux qu’une barre de recherche.</p>
    <div class="rule"></div>
    <div class="total"><span>TOTAL :</span><span>0,00 €</span></div>
   </section>
 
   <div class="col">
-  <div class="star">
-   <div class="burst">Les<br>essentiels</div>
-<figure class="product"><div class="pack" style="--r:-2deg"><img src="logocelenefond.png" alt="Logo Maison Célene"></div><figcaption><b>01</b><span>Le logotype</span>0,00 €</figcaption></figure>
-<figure class="product"><div class="pack" style="--r:2deg"><img src="cartebar.png" alt="Menu en dentelle de papier blanc"></div><figcaption><b>02</b><span>La carte</span>0,00 €</figcaption></figure>
-  </div>
-
- <h2>Aussi en rayon ↓</h2>
- <div class="shelf two">
-<figure class="product"><div class="pack" style="--r:-1.5deg"><img src="carte2celene.png" alt="Deux cartes sur fond brun"></div><figcaption><b>03</b><span>Les cartes</span>0,00 €</figcaption></figure>
- </div>
+   <h2>Recherche et analyse ↓</h2>
+<figure class="product"><div class="pack" style="--r:0deg"><div class="pdf" data-src="moodboardz.pdf" tabindex="0" role="region" aria-label="Moodboard, pages à faire défiler"><a href="moodboardz.pdf" target="_blank" rel="noopener">Ouvrir le PDF</a></div><a class="open" href="moodboardz.pdf" target="_blank" rel="noopener">Voir en grand</a></div><figcaption><b>01</b><span>Moodboard</span>0,00 €</figcaption></figure>
+<figure class="product"><div class="pack" style="--r:0deg"><div class="pdf" data-src="inspiz.pdf" tabindex="0" role="region" aria-label="Inspirations, pages à faire défiler"><a href="inspiz.pdf" target="_blank" rel="noopener">Ouvrir le PDF</a></div><a class="open" href="inspiz.pdf" target="_blank" rel="noopener">Voir en grand</a></div><figcaption><b>02</b><span>Inspirations</span>0,00 €</figcaption></figure>
+<figure class="product"><div class="pack" style="--r:0deg"><div class="pdf" data-src="tendancez.pdf" tabindex="0" role="region" aria-label="Tendances, pages à faire défiler"><a href="tendancez.pdf" target="_blank" rel="noopener">Ouvrir le PDF</a></div><a class="open" href="tendancez.pdf" target="_blank" rel="noopener">Voir en grand</a></div><figcaption><b>03</b><span>Tendances</span>0,00 €</figcaption></figure>
   </div>
  </div>
 
- <div class="shelf suite">
-<figure class="product"><div class="pack" style="--r:1.5deg"><img src="mockupcelene.png" alt="Mockup photographique Maison Célene"></div><figcaption><b>04</b><span>Le mockup</span>0,00 €</figcaption></figure>
-<figure class="product"><div class="pack" style="--r:1deg"><img src="projet1.png" alt="Tablier brodé Maison Célene"></div><figcaption><b>05</b><span>Le tablier</span>0,00 €</figcaption></figure>
-<figure class="product"><div class="pack" style="--r:-1deg"><img src="postinstacelene.png" alt="Publication Instagram Maison Célene"></div><figcaption><b>06</b><span>Instagram</span>0,00 €</figcaption></figure>
+ <h2>Production et visuels</h2>
+ <div class="logo">
+<figure class="product"><div class="pack" style="--r:-1.5deg"><img src="logomailclub.png" alt="Logo Zalando Mail Club" loading="lazy"></div><figcaption><b>04</b><span>Le logo</span>0,00 €</figcaption></figure>
+ </div>
+
+ <h3>Instagram</h3>
+ <div class="duo">
+<figure class="product"><div class="pack" style="--r:1.2deg"><video src="carousselz.mp4" autoplay muted loop playsinline  aria-label="Carrousel Instagram animé"></video></div><figcaption><b>05</b><span>Carrousel</span>0,00 €</figcaption></figure>
+<figure class="product"><div class="pack" style="--r:-1.2deg"><img src="storyz.png" alt="Story Instagram Zalando Mail Club" loading="lazy"></div><figcaption><b>06</b><span>Story</span>0,00 €</figcaption></figure>
+ </div>
+ <div class="posts">
+<figure class="product"><div class="pack" style="--r:1.2deg"><img src="post1z.png" alt="Publication Instagram 1, Zalando Mail Club" loading="lazy"></div><figcaption><b>07</b><span>Post 1</span>0,00 €</figcaption></figure>
+<figure class="product"><div class="pack" style="--r:-0.8deg"><img src="post2z.png" alt="Publication Instagram 2, Zalando Mail Club" loading="lazy"></div><figcaption><b>08</b><span>Post 2</span>0,00 €</figcaption></figure>
+<figure class="product"><div class="pack" style="--r:-1.5deg"><img src="post3z.png" alt="Publication Instagram 3, Zalando Mail Club" loading="lazy"></div><figcaption><b>09</b><span>Post 3</span>0,00 €</figcaption></figure>
+<figure class="product"><div class="pack" style="--r:1deg"><img src="post4z.png" alt="Publication Instagram 4, Zalando Mail Club" loading="lazy"></div><figcaption><b>10</b><span>Post 4</span>0,00 €</figcaption></figure>
+<figure class="product"><div class="pack" style="--r:-1deg"><img src="post5z.png" alt="Publication Instagram 5, Zalando Mail Club" loading="lazy"></div><figcaption><b>11</b><span>Post 5</span>0,00 €</figcaption></figure>
+ </div>
+
+ <h3>TikTok</h3>
+ <div class="solo">
+<figure class="product"><div class="pack" style="--r:-0.8deg"><video src="tiktokz.mp4" autoplay muted loop playsinline controls aria-label="Vidéo TikTok Zalando Mail Club"></video></div><figcaption><b>12</b><span>TikTok</span>0,00 €</figcaption></figure>
+ </div>
+
+ <h3>YouTube</h3>
+ <div class="wide">
+<figure class="product"><div class="pack" style="--r:0.8deg"><img src="miniaturez.png" alt="Miniature YouTube Zalando Mail Club" loading="lazy"></div><figcaption><b>13</b><span>Miniature</span>0,00 €</figcaption></figure>
  </div>
 
  <nav class="pages" aria-label="Projets">
@@ -135,5 +140,27 @@ footer{text-align:center;color:#fff;font-size:11px;font-weight:700;text-transfor
  </nav>
 </main>
 <footer>© Agathe Rougette — Tous droits réservés</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+/* affiche les pages des PDF ; en cas d'échec, le lien « Ouvrir le PDF » reste */
+if(window.pdfjsLib){
+ pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+ document.querySelectorAll('.pdf').forEach(async box=>{
+  try{
+   const doc=await pdfjsLib.getDocument({url:box.dataset.src,isEvalSupported:false}).promise;
+   for(let i=1;i<=doc.numPages;i++){
+    const page=await doc.getPage(i);
+    const vp=page.getViewport({scale:600/page.getViewport({scale:1}).height});
+    const c=document.createElement('canvas');
+    c.width=vp.width;c.height=vp.height;
+    await page.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+    if(i===1)box.textContent='';
+    box.appendChild(c);
+   }
+  }catch(e){console.warn(box.dataset.src,e)}
+ });
+}
+</script>
 </body>
 </html>
